@@ -19,6 +19,7 @@ public class Player : MonoBehaviour
 
     private Rigidbody2D rb;
     private bool isGrounded;
+    private bool isTouchingWall;
     private float moveHorizontal;
     private bool canJump = true;
 
@@ -84,16 +85,17 @@ public class Player : MonoBehaviour
 
     void EjecutarSalto()
     {
-        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-
         canJump = false;
         isGrounded = false;
     }
 
     void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(moveHorizontal * speed, rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(
+            moveHorizontal * speed,
+            rb.linearVelocity.y
+        );
     }
 
     private void OnDrawGizmosSelected()
@@ -107,9 +109,7 @@ public class Player : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        int layerBit = 1 << collision.gameObject.layer;
-
-        if ((groundLayer.value & layerBit) == 0)
+        if (!PerteneceAlSuelo(collision.gameObject))
         {
             return;
         }
@@ -122,5 +122,39 @@ public class Player : MonoBehaviour
                 return;
             }
         }
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (!PerteneceAlSuelo(collision.gameObject))
+        {
+            return;
+        }
+
+        foreach (ContactPoint2D contact in collision.contacts)
+        {
+            if (Mathf.Abs(contact.normal.x) > Mathf.Abs(contact.normal.y))
+            {
+                isTouchingWall = true;
+                return;
+            }
+        }
+
+        isTouchingWall = false;
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (PerteneceAlSuelo(collision.gameObject))
+        {
+            isTouchingWall = false;
+            canJump = false;
+        }
+    }
+
+    private bool PerteneceAlSuelo(GameObject objeto)
+    {
+        int layerBit = 1 << objeto.layer;
+        return (groundLayer.value & layerBit) != 0;
     }
 }
