@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -16.6, y: -4.18, z: 0}
-  m_LocalScale: {x: 0.61854, y: 0.61723995, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 3.1213}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -130,10 +130,10 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 20
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 0.65
+  m_GravityScale: 0.16
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -179,8 +179,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.29}
-  m_Size: {x: 1, y: 1.96}
+  m_Offset: {x: 0, y: -0.24392056}
+  m_Size: {x: 1, y: 1.8678412}
   m_Direction: 0
 --- !u!114 &7316107698736780354
 MonoBehaviour:
@@ -194,11 +194,58 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6948f29ab33fe2a48857df504ec4930e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Jugador1
+  moveHorizontalAction:
+    m_Name: Move Horizontal
+    m_Type: 0
+    m_ExpectedControlType: Vector2
+    m_Id: 714fc735-a7dd-4ff2-bc49-6de9ac3ba06e
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 2D Vector
+      m_Id: 768c47c7-1a19-4102-bb44-f4dc5ba29181
+      m_Path: 2DVector
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move Horizontal
+      m_Flags: 4
+    - m_Name: left
+      m_Id: 82490f9c-05f0-4d13-a973-452fd8ee8395
+      m_Path: <Keyboard>/a
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move Horizontal
+      m_Flags: 8
+    - m_Name: right
+      m_Id: ae61f60f-beec-4736-9866-3026cba2ad50
+      m_Path: <Keyboard>/d
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Move Horizontal
+      m_Flags: 8
+    m_Flags: 0
+    m_Priority: 0
+  jumpAction:
+    m_Name: Jump
+    m_Type: 1
+    m_ExpectedControlType: Button
+    m_Id: 57e596b1-6930-4470-b9f3-5bb8f0275f96
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 2f28986c-940f-4923-adcc-b49a0c4774a9
+      m_Path: <Keyboard>/space
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Jump
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
   speed: 5
-  jumpForce: 8
-  groundCheck: {fileID: 0}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
+  jumpForce: 3
   checkRadius: 1
-  maxFallSpeed: 15

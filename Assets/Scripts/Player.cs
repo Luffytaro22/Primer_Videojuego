@@ -1,27 +1,59 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    public InputAction moveHorizontalAction;
+    public InputAction jumpAction;
+
     [Header("Movimiento")]
-    public float speed = 8f;
+    public float speed = 12f;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
 
     [Header("Salto")]
     public float jumpForce = 12f;
-    public Transform groundCheck;
-    public LayerMask groundLayer;
     public float checkRadius = 0.1f;
 
-    [Header("Caída")]
-    public float maxFallSpeed = 15f;
+    [Header("Caida")]
 
     private Rigidbody2D rb;
+    private Vector2 moveInput;
     private bool isGrounded;
-    private bool isTouchingWall;
-    private float moveHorizontal;
-    private bool canJump = true;
+    private bool hasJumped;
+    private readonly HashSet<Collider2D> groundColliders = new HashSet<Collider2D>();
+
+    private void OnEnable()
+    {
+
+        if (jumpAction == null)
+        {
+            jumpAction = new InputAction("Jump", InputActionType.Button);
+        }
+
+        if (jumpAction.bindings.Count == 0)
+        {
+            jumpAction.AddBinding("<Keyboard>/space");
+        }
+
+        moveHorizontalAction.Enable();
+        jumpAction.Enable();
+    }
+
+    private void OnDisable()
+    {
+        moveHorizontalAction?.Disable();
+        jumpAction?.Disable();
+        groundColliders.Clear();
+        isGrounded = false;
+    }
+
+    private void OnDestroy()
+    {
+        moveHorizontalAction?.Dispose();
+        jumpAction?.Dispose();
+    }
 
     void Start()
     {
@@ -32,51 +64,19 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        if (groundCheck != null)
+        moveInput = moveHorizontalAction.ReadValue<Vector2>();
+
+        if (spriteRenderer != null && moveInput.x != 0f)
         {
-            isGrounded = Physics2D.OverlapCircle(
-                groundCheck.position,
-                checkRadius,
-                groundLayer
-            );
+            spriteRenderer.flipX = moveInput.x > 0f;
         }
 
-        if (Keyboard.current != null)
+        if (jumpAction.WasPressedThisFrame() && isGrounded && !hasJumped)
         {
-            moveHorizontal = 0f;
-
-            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
-            {
-                moveHorizontal -= 1f;
-            }
-
-            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
-            {
-                moveHorizontal += 1f;
-            }
-
-            if (spriteRenderer != null && moveHorizontal != 0f)
-            {
-                spriteRenderer.flipX = moveHorizontal > 0f;
-            }
-
-            bool noEstaSubiendo = rb.linearVelocity.y <= 0.1f;
-
-            if (Keyboard.current.spaceKey.wasPressedThisFrame
-                && isGrounded
-                && canJump
-                && noEstaSubiendo)
-            {
-                EjecutarSalto();
-            }
+            EjecutarSalto();
         }
 
-        if (rb.linearVelocity.y < -maxFallSpeed)
-        {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, -maxFallSpeed);
-        }
-
-        bool isRunning = Mathf.Abs(moveHorizontal) > 0.01f;
+        bool isRunning = Mathf.Abs(moveInput.x) > 0.01f;
         if (animator != null)
         {
             animator.SetBool("isRunning", isRunning);
@@ -86,75 +86,63 @@ public class Player : MonoBehaviour
     void EjecutarSalto()
     {
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-        canJump = false;
+        hasJumped = true;
         isGrounded = false;
+        groundColliders.Clear();
+        animator.SetBool("hasJumped", hasJumped);
     }
 
     void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(
-            moveHorizontal * speed,
+            moveInput.x * speed,
             rb.linearVelocity.y
         );
     }
 
-    private void OnDrawGizmosSelected()
-    {
-        if (groundCheck != null)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(groundCheck.position, checkRadius);
-        }
-    }
-
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (!PerteneceAlSuelo(collision.gameObject))
-        {
-            return;
-        }
-
-        foreach (ContactPoint2D contact in collision.contacts)
-        {
-            if (contact.normal.y > 0.5f)
-            {
-                canJump = true;
-                return;
-            }
-        }
+        ActualizarContactoConSuelo(collision);
     }
 
     private void OnCollisionStay2D(Collision2D collision)
     {
-        if (!PerteneceAlSuelo(collision.gameObject))
-        {
-            return;
-        }
-
-        foreach (ContactPoint2D contact in collision.contacts)
-        {
-            if (Mathf.Abs(contact.normal.x) > Mathf.Abs(contact.normal.y))
-            {
-                isTouchingWall = true;
-                return;
-            }
-        }
-
-        isTouchingWall = false;
+        ActualizarContactoConSuelo(collision);
     }
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        if (PerteneceAlSuelo(collision.gameObject))
-        {
-            isTouchingWall = false;
-            canJump = false;
-        }
+        groundColliders.Remove(collision.collider);
+        isGrounded = groundColliders.Count > 0;
     }
 
-    private bool PerteneceAlSuelo(GameObject objeto)
+    private void ActualizarContactoConSuelo(Collision2D collision)
     {
-        int layerBit = 1 << objeto.layer;
-        return (groundLayer.value & layerBit) != 0;
+        bool tocaSuelo = false;
+        foreach (ContactPoint2D contact in collision.contacts)
+        {
+            if (contact.normal.y > 0.5f)
+            {
+                tocaSuelo = true;
+                break;
+            }
+        }
+
+        if (tocaSuelo)
+        {
+            groundColliders.Add(collision.collider);
+            if (rb.linearVelocity.y <= 0.1f)
+            {
+                hasJumped = false;
+                animator.SetBool("hasJumped", hasJumped);
+            }
+        }
+        else
+        {
+            groundColliders.Remove(collision.collider);
+        }
+
+        isGrounded = groundColliders.Count > 0;
     }
+
 }
