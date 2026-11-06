@@ -1,0 +1,43 @@
+:root {
+}
+
+.menuRegularButton {
+    font-size: 41px;
+    color: rgb(255, 255, 255);
+    text-shadow: 2px 2px 0 rgb(0, 0, 0);
+    background-image: none;
+    background-color: rgb(43, 32, 94);
+    -unity-background-image-tint-color: rgb(86, 0, 125);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-top-color: rgb(255, 255, 255);
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    width: 100%;
+    margin-top: 5px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    margin-left: 5px;
+}
+
+.centerPanel {
+    width: auto;
+    height: 100%;
+}
+
+.menuRegularButton:hover {
+    scale: 0.95 0.95;
+    transition-duration: 0.2s;
+    transition-delay: 0s;
+    transition-property: scale;
+    background-color: rgb(43, 32, 94);
+    transition-timing-function: ease-in-out;
+    translate: 0 0;
+}
