@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Killzone
   - Robot
+  - Enemy 1
+  - Enemy 1 Proyectile
   layers:
   - Default
   - TransparentFX

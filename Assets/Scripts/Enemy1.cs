@@ -1,0 +1,136 @@
+using UnityEngine;
+
+public class Enemy1 : MonoBehaviour
+{
+    [Header("Movimiento")]
+    public float speed = 2f;
+    public float patrolDistance = 3f;
+
+    [Header("Ataque")]
+    public GameObject projectilePrefab;
+    public float projectileSpeed = 8f;
+    public float projectileSpawnOffset = 1.2f;
+    public float projectileLifetime = 8f;
+
+    private Rigidbody2D rb;
+    private SpriteRenderer spriteRenderer;
+    private Animator animator;
+    private Transform player;
+    private float startX;
+    private int direction = -1;
+    private int lastAttackLoop = -1;
+
+    private static readonly int AttackStateHash = Animator.StringToHash("attack");
+
+    private void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+        player = playerObject != null ? playerObject.transform : null;
+        startX = transform.position.x;
+
+        if (rb == null)
+        {
+            Debug.LogError("Enemy1 requiere un Rigidbody2D en el mismo objeto.", this);
+            enabled = false;
+            return;
+        }
+
+        if (spriteRenderer == null)
+        {
+            Debug.LogError("Enemy1 requiere un SpriteRenderer en el mismo objeto.", this);
+            enabled = false;
+            return;
+        }
+
+        spriteRenderer.flipX = false;
+
+        if (animator == null)
+        {
+            Debug.LogError("Enemy1 requiere un Animator en el mismo objeto.", this);
+        }
+
+        if (projectilePrefab == null)
+        {
+            Debug.LogError("Enemy1 requiere un prefab de proyectil asignado.", this);
+        }
+
+        if (player == null)
+        {
+            Debug.LogError("Enemy1 no encuentra un objeto con el tag Player.", this);
+        }
+    }
+
+    private void Update()
+    {
+        if (animator != null && player != null)
+        {
+            animator.SetFloat("playerRange", Vector2.Distance(transform.position, player.position));
+
+            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+            if (stateInfo.shortNameHash == AttackStateHash)
+            {
+                int attackLoop = Mathf.FloorToInt(stateInfo.normalizedTime);
+                if (attackLoop != lastAttackLoop)
+                {
+                    lastAttackLoop = attackLoop;
+                    LanzarProyectil();
+                }
+            }
+            else
+            {
+                lastAttackLoop = -1;
+            }
+        }
+    }
+
+    private void LanzarProyectil()
+    {
+        if (projectilePrefab == null || player == null)
+        {
+            return;
+        }
+
+        float spawnDirection = player.position.x >= transform.position.x ? 1f : -1f;
+        Vector3 spawnPosition = transform.position + Vector3.right * (spawnDirection * projectileSpawnOffset);
+        GameObject projectileObject = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
+        Rigidbody2D projectileRb = projectileObject.GetComponent<Rigidbody2D>();
+
+        if (projectileRb == null)
+        {
+            Debug.LogError("El prefab del proyectil requiere un Rigidbody2D.", projectileObject);
+            Destroy(projectileObject);
+            return;
+        }
+
+        Vector2 targetDirection = (Vector2)player.position - (Vector2)spawnPosition;
+        projectileRb.gravityScale = 0f;
+        projectileRb.linearVelocity = targetDirection.normalized * projectileSpeed;
+        Destroy(projectileObject, projectileLifetime);
+    }
+
+    private void FixedUpdate()
+    {
+        float leftBoundary = startX - patrolDistance;
+        float rightBoundary = startX + patrolDistance;
+        float nextX = rb.position.x + direction * speed * Time.fixedDeltaTime;
+
+        if (nextX <= leftBoundary)
+        {
+            rb.position = new Vector2(leftBoundary, rb.position.y);
+            direction = 1;
+        }
+        else if (nextX >= rightBoundary)
+        {
+            rb.position = new Vector2(rightBoundary, rb.position.y);
+            direction = -1;
+        }
+
+        Vector2 velocity = rb.linearVelocity;
+        velocity.x = direction * speed;
+        rb.linearVelocity = velocity;
+        spriteRenderer.flipX = direction > 0;
+    }
+}

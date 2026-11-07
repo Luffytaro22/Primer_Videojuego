@@ -110,6 +110,14 @@ public class Player : MonoBehaviour
         ActualizarContactoConSuelo(collision);
     }
 
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Enemy 1 projectile"))
+        {
+            Destroy(other.gameObject);
+        }
+    }
+
     private void OnCollisionExit2D(Collision2D collision)
     {
         groundColliders.Remove(collision.collider);
