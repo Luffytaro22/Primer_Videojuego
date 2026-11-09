@@ -44,34 +44,15 @@
 }
 
 .logo_kanji {
-    transition-property: visibility;
-    transition-timing-function: linear;
-    transition-duration: 0.5s;
     background-color: rgba(0, 0, 0, 0);
-    visibility: visible;
-}
-
-.logo_orbita {
-    transition-property: scale, visibility;
-    transition-duration: 0.5s, 0.5s;
-    transition-timing-function: ease-in-out, linear;
-    transition-delay: 0.3s, 0.3s;
 }
 
 .logo_hito_text {
     top: 523px;
     left: 408px;
-    transition-property: top;
-    transition-duration: 10s;
-    transition-timing-function: linear;
-    transition-delay: 0.6s;
 }
 
 .logo_moon {
-    transition-property: visibility;
-    transition-duration: 0.5s;
-    transition-timing-function: linear;
-    transition-delay: 3.6s;
     transform-origin: center;
     translate: 0 0;
     rotate: 0 0 0 0;
@@ -80,26 +61,18 @@
 .logo_space_text {
     top: 341px;
     left: 425px;
-    transition-property: top;
-    transition-duration: 20s;
-    transition-timing-function: ease-out;
-    transition-delay: 1.6s;
 }
 
 .logo_astronaut {
     top: 454px; 
-    transition-property: top;
-    transition-duration: 1s;
-    transition-timing-function: linear;
-    transition-delay: 2.6s;
 }
 
 .logo--hide {
-    visibility: hidden;
+    opacity: 0;
 }
 
 .logo_hito_text--hide {
-    top: -30%;
+    top: 110%;
 }
 
 .logo_space_text--hide {
