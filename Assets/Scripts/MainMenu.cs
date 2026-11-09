@@ -68,8 +68,26 @@ public class MainMenu : MonoBehaviour
         StartCoroutine(AnimateOrbita());
         StartCoroutine(AnimateTop(logoSpaceText, 0.3f, 2f, 341f, true));
         StartCoroutine(AnimateTop(logoHitoText, 0.6f, 2f, 523f, true));
-        StartCoroutine(AnimateTop(logoAstronaut, 1.2f, 1f, 454f, false));
+        StartCoroutine(AnimateAstronaut());
         StartCoroutine(AnimateOpacity(logoMoon, 2.4f, 0.5f));
+    }
+
+    private IEnumerator AnimateAstronaut()
+    {
+        const float restingTop = 454f;
+        yield return AnimateTop(logoAstronaut, 1.2f, 1f, restingTop, false);
+
+        const float amplitude = 10f;
+        const float period = 3f;
+        float elapsed = 0f;
+
+        while (true)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float offset = (1f - Mathf.Cos(elapsed * 2f * Mathf.PI / period)) * 0.5f * amplitude;
+            logoAstronaut.style.top = new Length(restingTop + offset, LengthUnit.Pixel);
+            yield return null;
+        }
     }
 
     private IEnumerator AnimateOpacity(VisualElement element, float delay, float duration)
