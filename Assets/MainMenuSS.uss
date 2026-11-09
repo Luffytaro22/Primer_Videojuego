@@ -6,25 +6,26 @@
     color: rgb(255, 255, 255);
     text-shadow: 2px 2px 0 rgb(0, 0, 0);
     background-image: none;
-    background-color: rgb(43, 32, 94);
-    -unity-background-image-tint-color: rgb(86, 0, 125);
-    border-top-width: 2px;
-    border-right-width: 2px;
-    border-bottom-width: 2px;
-    border-left-width: 2px;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
-    border-bottom-left-radius: 10px;
+    background-color: rgba(43, 32, 94, 0);
+    -unity-background-image-tint-color: rgb(207, 207, 207);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
     border-top-color: rgb(255, 255, 255);
     border-left-color: rgb(255, 255, 255);
     border-right-color: rgb(255, 255, 255);
     border-bottom-color: rgb(255, 255, 255);
-    width: 100%;
-    margin-top: 5px;
-    margin-right: 5px;
-    margin-bottom: 5px;
-    margin-left: 5px;
+    width: 20%;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    height: 16%;
 }
 
 .centerPanel {
@@ -37,7 +38,74 @@
     transition-duration: 0.2s;
     transition-delay: 0s;
     transition-property: scale;
-    background-color: rgb(43, 32, 94);
+    background-color: rgba(43, 32, 94, 0);
     transition-timing-function: ease-in-out;
     translate: 0 0;
+}
+
+.logo_kanji {
+    transition-property: visibility;
+    transition-timing-function: linear;
+    transition-duration: 0.5s;
+    background-color: rgba(0, 0, 0, 0);
+    visibility: visible;
+}
+
+.logo_orbita {
+    transition-property: scale, visibility;
+    transition-duration: 0.5s, 0.5s;
+    transition-timing-function: ease-in-out, linear;
+    transition-delay: 0.3s, 0.3s;
+}
+
+.logo_hito_text {
+    top: 523px;
+    left: 408px;
+    transition-property: top;
+    transition-duration: 10s;
+    transition-timing-function: linear;
+    transition-delay: 0.6s;
+}
+
+.logo_moon {
+    transition-property: visibility;
+    transition-duration: 0.5s;
+    transition-timing-function: linear;
+    transition-delay: 3.6s;
+    transform-origin: center;
+    translate: 0 0;
+    rotate: 0 0 0 0;
+}
+
+.logo_space_text {
+    top: 341px;
+    left: 425px;
+    transition-property: top;
+    transition-duration: 20s;
+    transition-timing-function: ease-out;
+    transition-delay: 1.6s;
+}
+
+.logo_astronaut {
+    top: 454px; 
+    transition-property: top;
+    transition-duration: 1s;
+    transition-timing-function: linear;
+    transition-delay: 2.6s;
+}
+
+.logo--hide {
+    visibility: hidden;
+}
+
+.logo_hito_text--hide {
+    top: -30%;
+}
+
+.logo_space_text--hide {
+    top: -30%;
+}
+
+.logo_astronaut--hide {
+    top: 110%;
 }

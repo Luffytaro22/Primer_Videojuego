@@ -1,6 +1,4 @@
 using UnityEngine;
-
-using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
@@ -8,6 +6,34 @@ using UnityEngine.UIElements;
 public class MainMenu : MonoBehaviour
 {
     private Button startGameButton;
+    private VisualElement logoKanji;
+    private VisualElement logoOrbita;
+    private VisualElement logoMoon;
+    private VisualElement logoHitoText;
+    private VisualElement logoSpaceText;
+    private VisualElement logoAstronaut;
+
+    private void OnEnable()
+    {
+        UIDocument uiDocument = GetComponent<UIDocument>();
+        //Obtener los visual elements
+        logoKanji = uiDocument.rootVisualElement.Q<VisualElement>("logo_kanji");
+        logoOrbita = uiDocument.rootVisualElement.Q<VisualElement>("logo_orbita");
+        logoMoon = uiDocument.rootVisualElement.Q<VisualElement>("logo_moon");
+        logoHitoText = uiDocument.rootVisualElement.Q<VisualElement>("logo_hito_text");
+        logoSpaceText = uiDocument.rootVisualElement.Q<VisualElement>("logo_space_text");
+        logoAstronaut = uiDocument.rootVisualElement.Q<VisualElement>("logo_astronaut");
+
+        //remover sus clases --hide
+        /* logoKanji.RemoveFromClassList("logo--hide");
+        logoOrbita.RemoveFromClassList("logo--hide"); */
+        logoHitoText.RemoveFromClassList("logo_hito_text--hide");
+        logoSpaceText.RemoveFromClassList("logo_space_text--hide");
+        /* logoAstronaut.RemoveFromClassList("logo_astronaut--hide");
+        logoMoon.RemoveFromClassList("logo--hide"); */
+    }
+
+
 
     private void Start()
     {
@@ -22,6 +48,8 @@ public class MainMenu : MonoBehaviour
 
         startGameButton.clicked += StartGame;
     }
+
+
 
     private void OnDestroy()
     {
