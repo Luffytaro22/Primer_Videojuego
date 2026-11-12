@@ -6,7 +6,9 @@ public class GameManager : MonoBehaviour
 {
     private VisualElement oxygenTank;
     private int maximumHealth;
+    private int currentHealth;
     private float fullTankHeight;
+    private bool isOxygenTankInitialized;
 
     private void Start()
     {
@@ -26,13 +28,41 @@ public class GameManager : MonoBehaviour
         }
 
         maximumHealth = player.health;
-        fullTankHeight = oxygenTank.resolvedStyle.height;
-        ActualizarIndicadorVida(player.health);
+        currentHealth = player.health;
+        oxygenTank.RegisterCallback<GeometryChangedEvent>(OnOxygenTankGeometryChanged);
+    }
+
+    private void OnOxygenTankGeometryChanged(GeometryChangedEvent evt)
+    {
+        float height = evt.newRect.height;
+        if (height <= 0f || float.IsNaN(height) || float.IsInfinity(height))
+        {
+            return;
+        }
+
+        fullTankHeight = height;
+        isOxygenTankInitialized = true;
+        oxygenTank.UnregisterCallback<GeometryChangedEvent>(OnOxygenTankGeometryChanged);
+        ActualizarIndicadorVida(currentHealth);
+    }
+
+    private void OnDestroy()
+    {
+        if (oxygenTank != null)
+        {
+            oxygenTank.UnregisterCallback<GeometryChangedEvent>(OnOxygenTankGeometryChanged);
+        }
     }
 
     public void ActualizarIndicadorVida(int health)
     {
         if (oxygenTank == null)
+        {
+            return;
+        }
+
+        currentHealth = health;
+        if (!isOxygenTankInitialized)
         {
             return;
         }
