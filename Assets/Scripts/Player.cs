@@ -1,11 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
     public InputAction moveHorizontalAction;
     public InputAction jumpAction;
+
+    [Header("Vida")]
+    public int health = 100;
+    public int projectileDamage = 10;
 
     [Header("Movimiento")]
     public float speed = 12f;
@@ -23,6 +28,7 @@ public class Player : MonoBehaviour
     private bool isGrounded;
     private bool hasJumped;
     private readonly HashSet<Collider2D> groundColliders = new HashSet<Collider2D>();
+    private GameManager gameManager;
 
     private void OnEnable()
     {
@@ -60,6 +66,11 @@ public class Player : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        gameManager = FindAnyObjectByType<GameManager>();
+        if (gameManager == null)
+        {
+            Debug.LogError("Player no encuentra un GameManager para actualizar la vida.", this);
+        }
     }
 
     void Update()
@@ -114,7 +125,16 @@ public class Player : MonoBehaviour
     {
         if (other.CompareTag("Enemy 1 projectile"))
         {
+            health = Mathf.Max(0, health - Mathf.Max(0, projectileDamage));
+            if (gameManager != null)
+            {
+                gameManager.ActualizarIndicadorVida(health);
+            }
+
             Destroy(other.gameObject);
+            if(health == 0){
+                SceneManager.LoadScene("Level1");
+            }
         }
     }
 

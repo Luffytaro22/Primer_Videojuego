@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="BackgroundContainer" style="flex-grow: 1; background-image: none; position: absolute; height: 261px; width: 105px; -unity-background-scale-mode: stretch-to-fill; bottom: auto; top: auto;">
+        <ui:VisualElement name="TankOxygen" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/healthSprite/tanque_oxigeno_contenido.png?fileID=-5458413723149227661&amp;guid=a7ef38f8e9bce414298c3854c1d469c6&amp;type=3#tanque_oxigeno_contenido_0&quot;); position: absolute; height: 230px; width: 95px; top: 64px; left: 12px; -unity-background-scale-mode: stretch-to-fill; overflow: visible; opacity: 0.6;"/>
+        <ui:VisualElement name="TankContainer" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/healthSprite/tanque_oxigeno_contorno%20(1).png?fileID=3356621406057496564&amp;guid=3753a74bdbb4f434dbb7c2b589818fd0&amp;type=3#tanque_oxigeno_contorno (1)_0&quot;); position: absolute; height: 314px; width: 118px;"/>
+    </ui:VisualElement>
+</ui:UXML>
