@@ -1529,6 +1529,7 @@ GameObject:
   - component: {fileID: 740747104}
   - component: {fileID: 740747103}
   - component: {fileID: 740747102}
+  - component: {fileID: 740747105}
   m_Layer: 3
   m_Name: Tilemap
   m_TagString: Untagged
@@ -4898,6 +4899,18 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
+--- !u!114 &740747105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 740747098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1753baaa297acad47b79ec835561c747, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tilemap
 --- !u!1 &770325637
 GameObject:
   m_ObjectHideFlags: 0
@@ -5106,10 +5119,6 @@ PrefabInstance:
     - target: {fileID: 5483658549518185342, guid: 23411fd37312ada4e9d2e38726bb5e32, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 7316107698736780354, guid: 23411fd37312ada4e9d2e38726bb5e32, type: 3}
-      propertyPath: projectileDamage
-      value: 25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6209,11 +6218,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1510671811052174002, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 414.12
+      value: 413.911
       objectReference: {fileID: 0}
     - target: {fileID: 1510671811052174002, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 230.89
+      value: 230.814
       objectReference: {fileID: 0}
     - target: {fileID: 1510671811052174002, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6247,10 +6256,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4331683449607953366, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
-      propertyPath: projectilePrefab
-      value: 
-      objectReference: {fileID: 7619645238673586700, guid: e5cd8c158fb2e154aa3c2df885698a38, type: 3}
     - target: {fileID: 7769379801565388217, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: m_Name
       value: Enemy1

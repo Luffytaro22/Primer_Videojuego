@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: 94395e86999745d40a36bef403cdc276
+guid: 7ab06fce51b2b0043b005432bb2c3a27
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2633481920196566510
-    second: tardigrade_attack_transparent_0
+      213: 4783875779969307918
+    second: tardigrado_caminar_nuevo_estilo_0
   - first:
-      213: 3434347907709067285
-    second: tardigrade_attack_transparent_1
+      213: 9001451038508814278
+    second: tardigrado_caminar_nuevo_estilo_1
   - first:
-      213: -8234328087187691717
-    second: tardigrade_attack_transparent_2
+      213: -2883230538607495410
+    second: tardigrado_caminar_nuevo_estilo_2
   - first:
-      213: 4391944303304032399
-    second: tardigrade_attack_transparent_3
+      213: -4584558776173525105
+    second: tardigrado_caminar_nuevo_estilo_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -124,13 +124,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tardigrade_attack_transparent_0
+      name: tardigrado_caminar_nuevo_estilo_0
       rect:
         serializedVersion: 2
-        x: 22
-        y: 94
-        width: 648
-        height: 550
+        x: 12
+        y: 224
+        width: 597
+        height: 505
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -139,20 +139,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2122548752ef37bd0800000000000000
-      internalID: -2633481920196566510
+      spriteID: e055aa20dadb36240800000000000000
+      internalID: 4783875779969307918
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tardigrade_attack_transparent_1
+      name: tardigrado_caminar_nuevo_estilo_1
       rect:
         serializedVersion: 2
-        x: 688
-        y: 96
-        width: 622
-        height: 592
+        x: 653
+        y: 186
+        width: 615
+        height: 519
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -161,20 +161,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 510ea12e93149af20800000000000000
-      internalID: 3434347907709067285
+      spriteID: 6cf836d17049bec70800000000000000
+      internalID: 9001451038508814278
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tardigrade_attack_transparent_2
+      name: tardigrado_caminar_nuevo_estilo_2
       rect:
         serializedVersion: 2
-        x: 1334
-        y: 98
-        width: 622
-        height: 567
+        x: 1292
+        y: 218
+        width: 605
+        height: 513
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -183,20 +183,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b37e7276b3ac9bd80800000000000000
-      internalID: -8234328087187691717
+      spriteID: e07fdb4e915bcf7d0800000000000000
+      internalID: -2883230538607495410
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tardigrade_attack_transparent_3
+      name: tardigrado_caminar_nuevo_estilo_3
       rect:
         serializedVersion: 2
-        x: 1971
-        y: 101
-        width: 644
-        height: 577
+        x: 1941
+        y: 185
+        width: 608
+        height: 523
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -205,8 +205,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f80ccb7031253fc30800000000000000
-      internalID: 4391944303304032399
+      spriteID: f87074645106060c0800000000000000
+      internalID: -4584558776173525105
       vertices: []
       indices: 
       edges: []
@@ -225,10 +225,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tardigrade_attack_transparent_0: -2633481920196566510
-      tardigrade_attack_transparent_1: 3434347907709067285
-      tardigrade_attack_transparent_2: -8234328087187691717
-      tardigrade_attack_transparent_3: 4391944303304032399
+      tardigrado_caminar_nuevo_estilo_0: 4783875779969307918
+      tardigrado_caminar_nuevo_estilo_1: 9001451038508814278
+      tardigrado_caminar_nuevo_estilo_2: -2883230538607495410
+      tardigrado_caminar_nuevo_estilo_3: -4584558776173525105
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

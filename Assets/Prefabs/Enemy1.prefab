@@ -85,12 +85,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4638514663897858328, guid: 7642e3427e806c6449033da689eccbf8, type: 3}
+  m_Sprite: {fileID: 4783875779969307918, guid: 7ab06fce51b2b0043b005432bb2c3a27, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 6.1516743, y: 5.2900004}
+  m_Size: {x: 6.1116633, y: 9.76}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -134,8 +134,8 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 6.1516743, y: 5.2900004}
-    newSize: {x: 6.1516743, y: 5.2900004}
+    oldSize: {x: 5.9700003, y: 5.05}
+    newSize: {x: 6.1116633, y: 9.76}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -205,7 +205,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1
   speed: 2
   patrolDistance: 3
-  projectilePrefab: {fileID: 100100000, guid: e5cd8c158fb2e154aa3c2df885698a38, type: 3}
+  projectilePrefab: {fileID: 7619645238673586700, guid: e5cd8c158fb2e154aa3c2df885698a38, type: 3}
   projectileSpeed: 8
   projectileSpawnOffset: 1.2
   projectileLifetime: 8

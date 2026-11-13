@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: 7642e3427e806c6449033da689eccbf8
+guid: 468c3e8d071352e4ab7604b1900e403e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4638514663897858328
-    second: tardigrade_walk_transparent_0
+      213: 8652535987286074281
+    second: tardigrado_atacado_0
   - first:
-      213: 3506125771523560360
-    second: tardigrade_walk_transparent_1
+      213: 1012076361957810535
+    second: tardigrado_atacado_1
   - first:
-      213: -6028405174374382416
-    second: tardigrade_walk_transparent_2
+      213: -8867576678450128142
+    second: tardigrado_atacado_2
   - first:
-      213: 2715740867745934246
-    second: tardigrade_walk_transparent_3
+      213: -1502088535895755714
+    second: tardigrado_atacado_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -57,7 +57,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -124,13 +124,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tardigrade_walk_transparent_0
+      name: tardigrado_atacado_0
       rect:
         serializedVersion: 2
-        x: 37
-        y: 196
-        width: 615
-        height: 529
+        x: 15
+        y: 183
+        width: 597
+        height: 501
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -139,20 +139,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 811821bc2805f5040800000000000000
-      internalID: 4638514663897858328
+      spriteID: 9a3687823abf31870800000000000000
+      internalID: 8652535987286074281
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tardigrade_walk_transparent_1
+      name: tardigrado_atacado_1
       rect:
         serializedVersion: 2
-        x: 654
-        y: 201
-        width: 590
-        height: 524
+        x: 664
+        y: 162
+        width: 620
+        height: 449
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -161,20 +161,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8a3118d10d248a030800000000000000
-      internalID: 3506125771523560360
+      spriteID: 761a018c61e9b0e00800000000000000
+      internalID: 1012076361957810535
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tardigrade_walk_transparent_2
+      name: tardigrado_atacado_2
       rect:
         serializedVersion: 2
-        x: 1257
-        y: 206
-        width: 570
-        height: 517
+        x: 1306
+        y: 160
+        width: 577
+        height: 620
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -183,20 +183,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0b4c94b0f6dc65ca0800000000000000
-      internalID: -6028405174374382416
+      spriteID: 2fa117e4ef900f480800000000000000
+      internalID: -8867576678450128142
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: tardigrade_walk_transparent_3
+      name: tardigrado_atacado_3
       rect:
         serializedVersion: 2
-        x: 1841
-        y: 204
-        width: 579
-        height: 519
+        x: 1928
+        y: 154
+        width: 614
+        height: 522
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -205,8 +205,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6abe10c3eef30b520800000000000000
-      internalID: 2715740867745934246
+      spriteID: e343fbc5f62872be0800000000000000
+      internalID: -1502088535895755714
       vertices: []
       indices: 
       edges: []
@@ -225,10 +225,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tardigrade_walk_transparent_0: 4638514663897858328
-      tardigrade_walk_transparent_1: 3506125771523560360
-      tardigrade_walk_transparent_2: -6028405174374382416
-      tardigrade_walk_transparent_3: 2715740867745934246
+      tardigrado_atacado_0: 8652535987286074281
+      tardigrado_atacado_1: 1012076361957810535
+      tardigrado_atacado_2: -8867576678450128142
+      tardigrado_atacado_3: -1502088535895755714
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
