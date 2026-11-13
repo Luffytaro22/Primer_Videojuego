@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
+    private static readonly int HitStateHash = Animator.StringToHash("hit");
+
     public InputAction moveHorizontalAction;
     public InputAction jumpAction;
 
@@ -27,6 +29,7 @@ public class Player : MonoBehaviour
     private Vector2 moveInput;
     private bool isGrounded;
     private bool hasJumped;
+    private bool hasBeenHit;
     private readonly HashSet<Collider2D> groundColliders = new HashSet<Collider2D>();
     private GameManager gameManager;
 
@@ -91,6 +94,13 @@ public class Player : MonoBehaviour
         if (animator != null)
         {
             animator.SetBool("isRunning", isRunning);
+
+            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+            if (hasBeenHit && stateInfo.shortNameHash == HitStateHash && stateInfo.normalizedTime >= 1f)
+            {
+                hasBeenHit = false;
+                animator.SetBool("hasHit", false);
+            }
         }
     }
 
@@ -125,6 +135,12 @@ public class Player : MonoBehaviour
     {
         if (other.CompareTag("Enemy 1 projectile"))
         {
+            hasBeenHit = true;
+            if (animator != null)
+            {
+                animator.SetBool("hasHit", hasBeenHit);
+            }
+
             health = Mathf.Max(0, health - Mathf.Max(0, projectileDamage));
             if (gameManager != null)
             {
@@ -132,7 +148,8 @@ public class Player : MonoBehaviour
             }
 
             Destroy(other.gameObject);
-            if(health == 0){
+            if (health == 0)
+            {
                 SceneManager.LoadScene("Level1");
             }
         }

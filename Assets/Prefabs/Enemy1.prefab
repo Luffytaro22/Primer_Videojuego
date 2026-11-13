@@ -203,9 +203,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33eaa9fb28ee789448e3582b06ef04ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1
-  speed: 2
+  speed: 3
   patrolDistance: 3
   projectilePrefab: {fileID: 7619645238673586700, guid: e5cd8c158fb2e154aa3c2df885698a38, type: 3}
   projectileSpeed: 8
-  projectileSpawnOffset: 1.2
+  projectileDelay: 0.25
+  projectileSpawnOffset: 1
   projectileLifetime: 8

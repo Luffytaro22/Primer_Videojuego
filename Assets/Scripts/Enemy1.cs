@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Enemy1 : MonoBehaviour
@@ -9,6 +10,7 @@ public class Enemy1 : MonoBehaviour
     [Header("Ataque")]
     public GameObject projectilePrefab;
     public float projectileSpeed = 8f;
+    public float projectileDelay = 0.25f;
     public float projectileSpawnOffset = 1.2f;
     public float projectileLifetime = 8f;
 
@@ -76,7 +78,7 @@ public class Enemy1 : MonoBehaviour
                 if (attackLoop != lastAttackLoop)
                 {
                     lastAttackLoop = attackLoop;
-                    LanzarProyectil();
+                    StartCoroutine(LanzarProyectilConRetraso());
                 }
             }
             else
@@ -84,6 +86,12 @@ public class Enemy1 : MonoBehaviour
                 lastAttackLoop = -1;
             }
         }
+    }
+
+    private IEnumerator LanzarProyectilConRetraso()
+    {
+        yield return new WaitForSeconds(projectileDelay);
+        LanzarProyectil();
     }
 
     private void LanzarProyectil()
@@ -113,6 +121,19 @@ public class Enemy1 : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (animator != null && animator.GetCurrentAnimatorStateInfo(0).shortNameHash == AttackStateHash)
+        {
+            if (player != null)
+            {
+                spriteRenderer.flipX = player.position.x > transform.position.x;
+            }
+
+            Vector2 attackVelocity = rb.linearVelocity;
+            attackVelocity.x = 0f;
+            rb.linearVelocity = attackVelocity;
+            return;
+        }
+
         float leftBoundary = startX - patrolDistance;
         float rightBoundary = startX + patrolDistance;
         float nextX = rb.position.x + direction * speed * Time.fixedDeltaTime;
