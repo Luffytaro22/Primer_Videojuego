@@ -9,6 +9,7 @@ public class Player : MonoBehaviour
 
     public InputAction moveHorizontalAction;
     public InputAction jumpAction;
+    public InputAction attackAction;
 
     [Header("Vida")]
     public int health = 100;
@@ -18,6 +19,8 @@ public class Player : MonoBehaviour
     public float speed = 12f;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
+    private SpriteRenderer[] childSpriteRenderers;
+    private bool facingRight;
 
     [Header("Salto")]
     public float jumpForce = 12f;
@@ -46,14 +49,26 @@ public class Player : MonoBehaviour
             jumpAction.AddBinding("<Keyboard>/space");
         }
 
+        if (attackAction == null)
+        {
+            attackAction = new InputAction("Attack", InputActionType.Button);
+        }
+
+        if (attackAction.bindings.Count == 0)
+        {
+            attackAction.AddBinding("<Keyboard>/e");
+        }
+
         moveHorizontalAction.Enable();
         jumpAction.Enable();
+        attackAction.Enable();
     }
 
     private void OnDisable()
     {
         moveHorizontalAction?.Disable();
         jumpAction?.Disable();
+        attackAction?.Disable();
         groundColliders.Clear();
         isGrounded = false;
     }
@@ -62,6 +77,7 @@ public class Player : MonoBehaviour
     {
         moveHorizontalAction?.Dispose();
         jumpAction?.Dispose();
+        attackAction?.Dispose();
     }
 
     void Start()
@@ -69,6 +85,8 @@ public class Player : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        childSpriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
+        facingRight = spriteRenderer != null && spriteRenderer.flipX;
         gameManager = FindAnyObjectByType<GameManager>();
         if (gameManager == null)
         {
@@ -80,9 +98,9 @@ public class Player : MonoBehaviour
     {
         moveInput = moveHorizontalAction.ReadValue<Vector2>();
 
-        if (spriteRenderer != null && moveInput.x != 0f)
+        if (moveInput.x != 0f)
         {
-            spriteRenderer.flipX = moveInput.x > 0f;
+            facingRight = moveInput.x > 0f;
         }
 
         if (jumpAction.WasPressedThisFrame() && isGrounded && !hasJumped)
@@ -100,6 +118,25 @@ public class Player : MonoBehaviour
             {
                 hasBeenHit = false;
                 animator.SetBool("hasHit", false);
+            }
+        }
+
+        if (attackAction.WasPressedThisFrame())
+        {
+            if (animator != null)
+            {
+                animator.SetTrigger("attack");
+            }
+        }
+    }
+
+    void LateUpdate()
+    {
+        foreach (SpriteRenderer childSpriteRenderer in childSpriteRenderers)
+        {
+            if (childSpriteRenderer != null)
+            {
+                childSpriteRenderer.flipX = facingRight;
             }
         }
     }
