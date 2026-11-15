@@ -6,6 +6,12 @@ using UnityEngine.SceneManagement;
 public class Player : MonoBehaviour
 {
     private static readonly int HitStateHash = Animator.StringToHash("hit");
+    private static readonly int[] AttackStateHashes =
+    {
+        Animator.StringToHash("scythe_attack_side"),
+        Animator.StringToHash("scythe_attack_side-overlay"),
+        Animator.StringToHash("weapon_scythe_side")
+    };
 
     public InputAction moveHorizontalAction;
     public InputAction jumpAction;
@@ -33,6 +39,8 @@ public class Player : MonoBehaviour
     private bool isGrounded;
     private bool hasJumped;
     private bool hasBeenHit;
+    private bool isAttacking;
+    private bool hasStartedAttackAnimation;
     private readonly HashSet<Collider2D> groundColliders = new HashSet<Collider2D>();
     private GameManager gameManager;
 
@@ -71,6 +79,8 @@ public class Player : MonoBehaviour
         attackAction?.Disable();
         groundColliders.Clear();
         isGrounded = false;
+        isAttacking = false;
+        hasStartedAttackAnimation = false;
     }
 
     private void OnDestroy()
@@ -98,17 +108,33 @@ public class Player : MonoBehaviour
     {
         moveInput = moveHorizontalAction.ReadValue<Vector2>();
 
-        if (moveInput.x != 0f)
+        if (isAttacking)
+        {
+            ActualizarEstadoDeAtaque();
+        }
+
+        if (!isAttacking && moveInput.x != 0f)
         {
             facingRight = moveInput.x > 0f;
         }
 
-        if (jumpAction.WasPressedThisFrame() && isGrounded && !hasJumped)
+        if (jumpAction.WasPressedThisFrame() && isGrounded && !hasJumped && !isAttacking)
         {
             EjecutarSalto();
         }
 
-        bool isRunning = Mathf.Abs(moveInput.x) > 0.01f;
+        if (attackAction.WasPressedThisFrame() && isGrounded && !isAttacking && animator != null)
+        {
+            isAttacking = true;
+            hasStartedAttackAnimation = false;
+            animator.SetTrigger("attack");
+            if (rb != null)
+            {
+                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            }
+        }
+
+        bool isRunning = !isAttacking && Mathf.Abs(moveInput.x) > 0.01f;
         if (animator != null)
         {
             animator.SetBool("isRunning", isRunning);
@@ -121,13 +147,48 @@ public class Player : MonoBehaviour
             }
         }
 
-        if (attackAction.WasPressedThisFrame())
+    }
+
+    private void ActualizarEstadoDeAtaque()
+    {
+        bool attackAnimationActive = false;
+        for (int layerIndex = 0; layerIndex < animator.layerCount; layerIndex++)
         {
-            if (animator != null)
+            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(layerIndex);
+            if (EsEstadoDeAtaque(stateInfo.shortNameHash))
             {
-                animator.SetTrigger("attack");
+                attackAnimationActive = true;
+            }
+
+            if (animator.IsInTransition(layerIndex) &&
+                EsEstadoDeAtaque(animator.GetNextAnimatorStateInfo(layerIndex).shortNameHash))
+            {
+                attackAnimationActive = true;
             }
         }
+
+        if (attackAnimationActive)
+        {
+            hasStartedAttackAnimation = true;
+        }
+        else if (hasStartedAttackAnimation)
+        {
+            isAttacking = false;
+            hasStartedAttackAnimation = false;
+        }
+    }
+
+    private static bool EsEstadoDeAtaque(int stateHash)
+    {
+        foreach (int attackStateHash in AttackStateHashes)
+        {
+            if (stateHash == attackStateHash)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     void LateUpdate()
@@ -153,7 +214,7 @@ public class Player : MonoBehaviour
     void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(
-            moveInput.x * speed,
+            isAttacking ? 0f : moveInput.x * speed,
             rb.linearVelocity.y
         );
     }
