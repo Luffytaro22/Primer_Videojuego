@@ -210,3 +210,4 @@ MonoBehaviour:
   projectileDelay: 0.25
   projectileSpawnOffset: 1
   projectileLifetime: 8
+  maxHealth: 20
