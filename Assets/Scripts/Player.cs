@@ -30,8 +30,6 @@ public class Player : MonoBehaviour
     private SpriteRenderer[] childSpriteRenderers;
     private int scytheLeftLayerIndex = -1;
     private int scytheRightLayerIndex = -1;
-    private Collider2D scytheCollider;
-    private Vector2[] scytheColliderOffsets;
     private bool facingRight;
 
     [Header("Salto")]
