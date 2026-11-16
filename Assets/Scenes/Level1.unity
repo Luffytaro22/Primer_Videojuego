@@ -6048,8 +6048,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.061175525, y: 0.06}
-  m_Size: {x: 0.6928345, y: 0.6928345}
+  m_Offset: {x: -0.06858826, y: -0.006980896}
+  m_Size: {x: 0.11526489, y: 0.29103088}
   m_Direction: 0
 --- !u!212 &1933842002
 SpriteRenderer:
@@ -6406,6 +6406,10 @@ PrefabInstance:
     - target: {fileID: 1510671811052174002, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4331683449607953366, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
+      propertyPath: maxHealth
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 7769379801565388217, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: m_Name

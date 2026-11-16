@@ -14,6 +14,10 @@ public class Enemy1 : MonoBehaviour
     public float projectileSpawnOffset = 1.2f;
     public float projectileLifetime = 8f;
 
+    [Header("Vida")]
+    public float maxHealth;
+    private float currentHealth;
+
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
     private Animator animator;
@@ -32,6 +36,7 @@ public class Enemy1 : MonoBehaviour
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
         player = playerObject != null ? playerObject.transform : null;
         startX = transform.position.x;
+        currentHealth = maxHealth;
 
         if (rb == null)
         {
@@ -153,5 +158,15 @@ public class Enemy1 : MonoBehaviour
         velocity.x = direction * speed;
         rb.linearVelocity = velocity;
         spriteRenderer.flipX = direction > 0;
+    }
+
+    public void ReduceHealth(float damage)
+    {
+        currentHealth -= damage;
+        if(currentHealth <= 0)
+        {
+            Destroy(gameObject);
+            return;
+        }
     }
 }
