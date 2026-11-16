@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -10,7 +11,8 @@ public class Player : MonoBehaviour
     {
         Animator.StringToHash("scythe_attack_side"),
         Animator.StringToHash("scythe_attack_side-overlay"),
-        Animator.StringToHash("weapon_scythe_side")
+        Animator.StringToHash("weapon_scythe_side_Left"),
+        Animator.StringToHash("weapon_scythe_side_Right")
     };
 
     public InputAction moveHorizontalAction;
@@ -26,7 +28,9 @@ public class Player : MonoBehaviour
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     private SpriteRenderer[] childSpriteRenderers;
-    private Collider2D[] scytheColliders;
+    private int scytheLeftLayerIndex = -1;
+    private int scytheRightLayerIndex = -1;
+    private Collider2D scytheCollider;
     private Vector2[] scytheColliderOffsets;
     private bool facingRight;
 
@@ -83,7 +87,6 @@ public class Player : MonoBehaviour
         isGrounded = false;
         isAttacking = false;
         hasStartedAttackAnimation = false;
-        ConfigurarCollidersScythe(false);
     }
 
     private void OnDestroy()
@@ -99,29 +102,22 @@ public class Player : MonoBehaviour
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         childSpriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
-        Transform scytheTransform = transform.Find("Layer_Scythe");
-        if (scytheTransform == null)
-        {
-            Debug.LogError("Player no encuentra el objeto Layer_Scythe para orientar sus colliders.", this);
-        }
-        else
-        {
-            scytheColliders = scytheTransform.GetComponents<Collider2D>();
-            scytheColliderOffsets = new Vector2[scytheColliders.Length];
-            for (int i = 0; i < scytheColliders.Length; i++)
-            {
-                scytheColliderOffsets[i] = scytheColliders[i].offset;
-            }
-
-            if (scytheColliders.Length == 0)
-            {
-                Debug.LogError("El objeto Layer_Scythe no tiene colliders para orientar.", scytheTransform);
-            }
-        }
 
         facingRight = spriteRenderer != null && spriteRenderer.flipX;
-        ActualizarOffsetsScythe();
-        ConfigurarCollidersScythe(false);
+        if (animator != null)
+        {
+            scytheLeftLayerIndex = animator.GetLayerIndex("Layer_Scythe_Left");
+            scytheRightLayerIndex = animator.GetLayerIndex("Layer_Scythe_Right");
+            if (scytheLeftLayerIndex < 0 || scytheRightLayerIndex < 0)
+            {
+                Debug.LogError("Player no encuentra las layers Layer_Scythe_Left y Layer_Scythe_Right.", this);
+            }
+            else
+            {
+                ActualizarCapaScythe();
+            }
+        }
+
         gameManager = FindAnyObjectByType<GameManager>();
         if (gameManager == null)
         {
@@ -143,8 +139,6 @@ public class Player : MonoBehaviour
             facingRight = moveInput.x > 0f;
         }
 
-        ActualizarOffsetsScythe();
-
         if (jumpAction.WasPressedThisFrame() && isGrounded && !hasJumped && !isAttacking)
         {
             EjecutarSalto();
@@ -154,8 +148,9 @@ public class Player : MonoBehaviour
         {
             isAttacking = true;
             hasStartedAttackAnimation = false;
+            ActualizarCapaScythe();
             animator.SetTrigger("attack");
-            ConfigurarCollidersScythe(true);
+            animator.SetTrigger(facingRight ? "attack_right" : "attack_left");
             if (rb != null)
             {
                 rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
@@ -203,7 +198,6 @@ public class Player : MonoBehaviour
         {
             isAttacking = false;
             hasStartedAttackAnimation = false;
-            ConfigurarCollidersScythe(false);
         }
     }
 
@@ -220,39 +214,15 @@ public class Player : MonoBehaviour
         return false;
     }
 
-    private void ActualizarOffsetsScythe()
+    private void ActualizarCapaScythe()
     {
-        if (scytheColliders == null)
+        if (animator == null || scytheLeftLayerIndex < 0 || scytheRightLayerIndex < 0)
         {
             return;
         }
 
-        float direction = facingRight ? 1f : -1f;
-        for (int i = 0; i < scytheColliders.Length; i++)
-        {
-            if (scytheColliders[i] != null)
-            {
-                Vector2 offset = scytheColliderOffsets[i];
-                offset.x = Mathf.Abs(offset.x) * direction;
-                scytheColliders[i].offset = offset;
-            }
-        }
-    }
-
-    private void ConfigurarCollidersScythe(bool activos)
-    {
-        if (scytheColliders == null)
-        {
-            return;
-        }
-
-        foreach (Collider2D scytheCollider in scytheColliders)
-        {
-            if (scytheCollider != null)
-            {
-                scytheCollider.enabled = activos;
-            }
-        }
+        animator.SetLayerWeight(scytheLeftLayerIndex, facingRight ? 0f : 1f);
+        animator.SetLayerWeight(scytheRightLayerIndex, facingRight ? 1f : 0f);
     }
 
     void LateUpdate()
