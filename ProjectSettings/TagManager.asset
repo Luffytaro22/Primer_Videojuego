@@ -9,6 +9,7 @@ TagManager:
   - Enemy 1
   - Enemy 1 Proyectile
   - Enemy 1 projectile
+  - Scythe
   layers:
   - Default
   - TransparentFX

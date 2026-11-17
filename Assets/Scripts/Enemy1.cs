@@ -163,10 +163,16 @@ public class Enemy1 : MonoBehaviour
     public void ReduceHealth(float damage)
     {
         currentHealth -= damage;
+        Debug.Log(currentHealth);
         if(currentHealth <= 0)
         {
             Destroy(gameObject);
             return;
         }
+    }
+
+    public Animator GetAnimator()
+    {
+        return animator;
     }
 }
