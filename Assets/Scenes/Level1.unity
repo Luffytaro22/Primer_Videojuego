@@ -6265,8 +6265,12 @@ PrefabInstance:
       value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 4331683449607953366, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
+      propertyPath: attackCooldown
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4331683449607953366, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: projectileLifetime
-      value: 0
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7769379801565388217, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: m_Name

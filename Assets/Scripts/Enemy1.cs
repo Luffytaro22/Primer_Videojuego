@@ -11,6 +11,7 @@ public class Enemy1 : MonoBehaviour
     public GameObject projectilePrefab;
     public float projectileSpeed = 8f;
     public float projectileDelay = 0.25f;
+    public float attackCooldown = 2f;
     public float projectileSpawnOffset = 1.2f;
     public float projectileLifetime = 8f;
 
@@ -25,6 +26,8 @@ public class Enemy1 : MonoBehaviour
     private float startX;
     private int direction = -1;
     private int lastAttackLoop = -1;
+    private float nextAttackTime;
+    private Coroutine pendingAttackCoroutine;
     private RigidbodyConstraints2D initialConstraints;
     private bool isTakingDamage;
     private bool hitAnimationStarted;
@@ -41,6 +44,7 @@ public class Enemy1 : MonoBehaviour
         player = playerObject != null ? playerObject.transform : null;
         startX = transform.position.x;
         currentHealth = maxHealth;
+        nextAttackTime = Time.time + Mathf.Max(2f, attackCooldown);
 
         if (rb == null)
         {
@@ -89,7 +93,11 @@ public class Enemy1 : MonoBehaviour
                 if (attackLoop != lastAttackLoop)
                 {
                     lastAttackLoop = attackLoop;
-                    StartCoroutine(LanzarProyectilConRetraso());
+                    if (!isTakingDamage && pendingAttackCoroutine == null && Time.time >= nextAttackTime)
+                    {
+                        nextAttackTime = Time.time + projectileDelay + Mathf.Max(2f, attackCooldown);
+                        pendingAttackCoroutine = StartCoroutine(LanzarProyectilConRetraso());
+                    }
                 }
             }
             else
@@ -102,7 +110,11 @@ public class Enemy1 : MonoBehaviour
     private IEnumerator LanzarProyectilConRetraso()
     {
         yield return new WaitForSeconds(projectileDelay);
-        LanzarProyectil();
+        pendingAttackCoroutine = null;
+        if (!isTakingDamage)
+        {
+            LanzarProyectil();
+        }
     }
 
     private void LanzarProyectil()
@@ -188,6 +200,12 @@ public class Enemy1 : MonoBehaviour
     public void ReduceHealth(float damage)
     {
         currentHealth -= damage;
+        if (pendingAttackCoroutine != null)
+        {
+            StopCoroutine(pendingAttackCoroutine);
+            pendingAttackCoroutine = null;
+        }
+
         if(currentHealth <= 0)
         {
             Destroy(gameObject);
