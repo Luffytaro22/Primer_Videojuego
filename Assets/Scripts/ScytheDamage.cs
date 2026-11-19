@@ -14,7 +14,6 @@ public class ScytheDamage : MonoBehaviour
     if(collision.CompareTag("Enemy 1"))
         {
             enemy1.ReduceHealth(damage);
-            enemy1.GetAnimator().SetTrigger("isHit");
         }
   }
 }

@@ -25,8 +25,12 @@ public class Enemy1 : MonoBehaviour
     private float startX;
     private int direction = -1;
     private int lastAttackLoop = -1;
+    private RigidbodyConstraints2D initialConstraints;
+    private bool isTakingDamage;
+    private bool hitAnimationStarted;
 
     private static readonly int AttackStateHash = Animator.StringToHash("attack");
+    private static readonly int HitStateHash = Animator.StringToHash("hit");
 
     private void Start()
     {
@@ -44,6 +48,8 @@ public class Enemy1 : MonoBehaviour
             enabled = false;
             return;
         }
+
+        initialConstraints = rb.constraints;
 
         if (spriteRenderer == null)
         {
@@ -126,6 +132,25 @@ public class Enemy1 : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (isTakingDamage)
+        {
+            rb.linearVelocity = Vector2.zero;
+
+            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+            if (stateInfo.shortNameHash == HitStateHash)
+            {
+                hitAnimationStarted = true;
+            }
+            else if (hitAnimationStarted && !animator.IsInTransition(0))
+            {
+                isTakingDamage = false;
+                hitAnimationStarted = false;
+                rb.constraints = initialConstraints;
+            }
+
+            return;
+        }
+
         if (animator != null && animator.GetCurrentAnimatorStateInfo(0).shortNameHash == AttackStateHash)
         {
             if (player != null)
@@ -163,11 +188,19 @@ public class Enemy1 : MonoBehaviour
     public void ReduceHealth(float damage)
     {
         currentHealth -= damage;
-        Debug.Log(currentHealth);
         if(currentHealth <= 0)
         {
             Destroy(gameObject);
             return;
+        }
+
+        if (animator != null)
+        {
+            isTakingDamage = true;
+            hitAnimationStarted = false;
+            rb.constraints = initialConstraints | RigidbodyConstraints2D.FreezePosition;
+            rb.linearVelocity = Vector2.zero;
+            animator.SetTrigger("isHit");
         }
     }
 
