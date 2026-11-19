@@ -5,6 +5,14 @@ using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
+    private static readonly string[] ScytheLayerObjectNames =
+    {
+        "Layer_Attack_1",
+        "Layer_Attack_2",
+        "Layer_Scythe_Left",
+        "Layer_Scythe_Right"
+    };
+
     private static readonly int HitStateHash = Animator.StringToHash("hit");
     private static readonly int[] AttackStateHashes =
     {
@@ -30,6 +38,7 @@ public class Player : MonoBehaviour
     private int scytheLeftLayerIndex = -1;
     private int scytheRightLayerIndex = -1;
     private bool facingRight;
+    private GameObject[] scytheLayerObjects;
 
     [Header("Salto")]
     public float jumpForce = 12f;
@@ -46,6 +55,34 @@ public class Player : MonoBehaviour
     private bool hasStartedAttackAnimation;
     private readonly HashSet<Collider2D> groundColliders = new HashSet<Collider2D>();
     private GameManager gameManager;
+
+    private void Awake()
+    {
+        scytheLayerObjects = new GameObject[ScytheLayerObjectNames.Length];
+        for (int i = 0; i < ScytheLayerObjectNames.Length; i++)
+        {
+            Transform layer = transform.Find(ScytheLayerObjectNames[i]);
+            if (layer == null)
+            {
+                Debug.LogError($"Player requiere el objeto hijo {ScytheLayerObjectNames[i]}.", this);
+                continue;
+            }
+
+            scytheLayerObjects[i] = layer.gameObject;
+            layer.gameObject.SetActive(false);
+        }
+    }
+
+    public void EnableScytheLayers()
+    {
+        foreach (GameObject layer in scytheLayerObjects)
+        {
+            if (layer != null)
+            {
+                layer.SetActive(true);
+            }
+        }
+    }
 
     private void OnEnable()
     {

@@ -208,6 +208,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 7619645238673586700, guid: e5cd8c158fb2e154aa3c2df885698a38, type: 3}
   projectileSpeed: 8
   projectileDelay: 0.25
+  attackCooldown: 1
   projectileSpawnOffset: 1
-  projectileLifetime: 8
-  maxHealth: 20
+  projectileLifetime: 4
+  maxHealth: 100
