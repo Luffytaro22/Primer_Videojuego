@@ -178,7 +178,8 @@ public class Player : MonoBehaviour
             EjecutarSalto();
         }
 
-        if (attackAction.WasPressedThisFrame() && isGrounded && !isAttacking && animator != null)
+        if (attackAction.WasPressedThisFrame() && TieneCapasScytheActivas() &&
+            isGrounded && !isAttacking && animator != null)
         {
             isAttacking = true;
             hasStartedAttackAnimation = false;
@@ -204,6 +205,24 @@ public class Player : MonoBehaviour
             }
         }
 
+    }
+
+    private bool TieneCapasScytheActivas()
+    {
+        if (scytheLayerObjects == null)
+        {
+            return false;
+        }
+
+        foreach (GameObject layer in scytheLayerObjects)
+        {
+            if (layer == null || !layer.activeSelf)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private void ActualizarEstadoDeAtaque()
