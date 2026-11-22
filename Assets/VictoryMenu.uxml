@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/VictoryMenuSS.uss?fileID=7433441132597879392&amp;guid=7a331e249a0005c42a3e674bec89ed12&amp;type=3#VictoryMenuSS"/>
+    <ui:VisualElement name="VictoryContainer" style="flex-grow: 1;">
+        <ui:VisualElement name="VictoryBackground" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/victory_bg.jpg?fileID=5344928946491525544&amp;guid=ed1bfeceed2fc1743a2c17d709b152dd&amp;type=3#victory_bg_0&quot;);">
+            <ui:Label text="Deaths:" name="deathStats" class="label-format" style="position: absolute; height: 66px; width: 268px; top: 520px; left: 717px; color: rgb(255, 255, 255); font-size: 50px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"/>
+            <ui:VisualElement name="VictoryLabel" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/letras_victory.png?fileID=4573319179321848129&amp;guid=605d78c533745474aaa096f3137232ac&amp;type=3#letras_victory_4&quot;); position: absolute; height: 324px; width: 870px; top: 138px; left: 521px;"/>
+            <ui:Label text="Time:" name="timeStats" class="label-format" style="position: absolute; top: 628px; left: 721px; width: 312px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"/>
+            <ui:VisualElement name="ButtonMainMenu" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/boton_main_menu.png?fileID=3332377170963451470&amp;guid=4cc0c8587d4d9fe40b59b92ccac4d460&amp;type=3#boton_main_menu_3&quot;); position: absolute; height: 204px; width: 364px; top: 751px; left: 747px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
