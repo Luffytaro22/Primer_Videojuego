@@ -20,7 +20,7 @@ public class Robot : MonoBehaviour
         {
             hasBeenCounted = true;
             Destroy(gameObject);
-            robotsCounter?.RegisterRobotDestroyed();
+            robotsCounter?.RegisterRobotCollected();
         }
     }
 }

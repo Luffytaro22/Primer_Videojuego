@@ -5583,6 +5583,7 @@ GameObject:
   - component: {fileID: 1649740283}
   - component: {fileID: 1649740284}
   - component: {fileID: 1649740285}
+  - component: {fileID: 1649740286}
   m_Layer: 5
   m_Name: UIDocument
   m_TagString: Untagged
@@ -5676,6 +5677,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d58417bc19da4e17828c14629a795efa, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::RobotCounterView
+--- !u!114 &1649740286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649740279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b8e88bc1ff094b4ebd767d02c88f1de, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LevelTimer
 --- !u!1001 &1894548815
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,8 +1,18 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class Killzone : MonoBehaviour
 {
+    private GameManager gameManager;
+
+    private void Start()
+    {
+        gameManager = FindAnyObjectByType<GameManager>();
+        if (gameManager == null)
+        {
+            Debug.LogError("Killzone no encuentra un GameManager para registrar la muerte.", this);
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         ReiniciarSiEsJugador(other.gameObject);
@@ -17,7 +27,7 @@ public class Killzone : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            SceneManager.LoadScene("Scene1");
+            gameManager?.HandlePlayerDeath();
         }
     }
 }
