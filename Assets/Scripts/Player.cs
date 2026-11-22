@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
@@ -26,8 +25,6 @@ public class Player : MonoBehaviour
     public InputAction jumpAction;
     public InputAction attackAction;
 
-    [Header("Vida")]
-    public int health = 100;
     public int projectileDamage = 10;
 
     [Header("Movimiento")]
@@ -54,7 +51,7 @@ public class Player : MonoBehaviour
     private bool isAttacking;
     private bool hasStartedAttackAnimation;
     private readonly HashSet<Collider2D> groundColliders = new HashSet<Collider2D>();
-    private GameManager gameManager;
+    private PlayerHealth playerHealth;
 
     private void Awake()
     {
@@ -152,10 +149,10 @@ public class Player : MonoBehaviour
             }
         }
 
-        gameManager = FindAnyObjectByType<GameManager>();
-        if (gameManager == null)
+        playerHealth = GetComponent<PlayerHealth>();
+        if (playerHealth == null)
         {
-            Debug.LogError("Player no encuentra un GameManager para actualizar la vida.", this);
+            Debug.LogError("Player requiere un componente PlayerHealth.", this);
         }
     }
 
@@ -326,17 +323,12 @@ public class Player : MonoBehaviour
                 animator.SetBool("hasHit", hasBeenHit);
             }
 
-            health = Mathf.Max(0, health - Mathf.Max(0, projectileDamage));
-            if (gameManager != null)
+            if (playerHealth != null)
             {
-                gameManager.ActualizarIndicadorVida(health);
+                playerHealth.TakeDamage(projectileDamage);
             }
 
             Destroy(other.gameObject);
-            if (health == 0)
-            {
-                SceneManager.LoadScene("Level1");
-            }
         }
     }
 

@@ -1,89 +1,32 @@
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 
-[RequireComponent(typeof(UIDocument))]
 public class GameManager : MonoBehaviour
 {
-    private VisualElement oxygenTank;
-    private int maximumHealth;
-    private int currentHealth;
-    private float fullTankHeight;
-    private bool isOxygenTankInitialized;
-    private Label robotsLabel;
-    private int robotsCounter;
+    private PlayerHealth playerHealth;
 
     private void Start()
     {
-        UIDocument uiDocument = GetComponent<UIDocument>();
-        oxygenTank = uiDocument.rootVisualElement.Q<VisualElement>("TankOxygen");
-        robotsLabel = uiDocument.rootVisualElement.Q<Label>("CounterLabel");
-        robotsCounter = 0;
-        updateCounterLabel();
-        if (oxygenTank == null)
+        playerHealth = FindAnyObjectByType<PlayerHealth>();
+        if (playerHealth == null)
         {
-            Debug.LogError("GameManager no encuentra el VisualElement TankOxygen.", this);
+            Debug.LogError("GameManager no encuentra un PlayerHealth para gestionar el fin de partida.", this);
             return;
         }
 
-        Player player = FindAnyObjectByType<Player>();
-        if (player == null)
-        {
-            Debug.LogError("GameManager no encuentra un Player para inicializar el indicador de vida.", this);
-            return;
-        }
-
-        maximumHealth = player.health;
-        currentHealth = player.health;
-        oxygenTank.RegisterCallback<GeometryChangedEvent>(OnOxygenTankGeometryChanged);
-    }
-
-    private void OnOxygenTankGeometryChanged(GeometryChangedEvent evt)
-    {
-        float height = evt.newRect.height;
-        if (height <= 0f || float.IsNaN(height) || float.IsInfinity(height))
-        {
-            return;
-        }
-
-        fullTankHeight = height;
-        isOxygenTankInitialized = true;
-        oxygenTank.UnregisterCallback<GeometryChangedEvent>(OnOxygenTankGeometryChanged);
-        ActualizarIndicadorVida(currentHealth);
+        playerHealth.Died += OnPlayerDied;
     }
 
     private void OnDestroy()
     {
-        if (oxygenTank != null)
+        if (playerHealth != null)
         {
-            oxygenTank.UnregisterCallback<GeometryChangedEvent>(OnOxygenTankGeometryChanged);
+            playerHealth.Died -= OnPlayerDied;
         }
     }
 
-    public void ActualizarIndicadorVida(int health)
+    private void OnPlayerDied()
     {
-        if (oxygenTank == null)
-        {
-            return;
-        }
-
-        currentHealth = health;
-        if (!isOxygenTankInitialized)
-        {
-            return;
-        }
-
-        float healthRatio = maximumHealth > 0 ? (float)health / maximumHealth : 0f;
-        oxygenTank.style.height = new Length(fullTankHeight * Mathf.Clamp01(healthRatio), LengthUnit.Pixel);
-    }
-
-    public void updateCounter()
-    {
-        robotsCounter++;
-        updateCounterLabel();
-    }
-
-    public void updateCounterLabel()
-    {
-        robotsLabel.text = $"Robots: {robotsCounter}";
+        SceneManager.LoadScene("Level1");
     }
 }

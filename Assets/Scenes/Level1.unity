@@ -5580,6 +5580,9 @@ GameObject:
   - component: {fileID: 1649740281}
   - component: {fileID: 1649740280}
   - component: {fileID: 1649740282}
+  - component: {fileID: 1649740283}
+  - component: {fileID: 1649740284}
+  - component: {fileID: 1649740285}
   m_Layer: 5
   m_Name: UIDocument
   m_TagString: Untagged
@@ -5637,6 +5640,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e469dff754f7aa947b3d6504da8ec742, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+--- !u!114 &1649740283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649740279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37c68a8104e49758ddfab20f1096e42, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBarView
+--- !u!114 &1649740284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649740279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4cf794d98304f0caaf2ce961d37a763, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RobotsCounter
+--- !u!114 &1649740285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649740279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d58417bc19da4e17828c14629a795efa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RobotCounterView
 --- !u!1001 &1894548815
 PrefabInstance:
   m_ObjectHideFlags: 0

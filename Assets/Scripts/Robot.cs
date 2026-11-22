@@ -2,19 +2,25 @@ using UnityEngine;
 
 public class Robot : MonoBehaviour
 {
-    private GameManager gameManager;
+    private RobotsCounter robotsCounter;
+    private bool hasBeenCounted;
 
-  private void Start()
-  {
-    gameManager = FindAnyObjectByType<GameManager>();
-  }
-
-  private void OnCollisionEnter2D(Collision2D collision)
+    private void Start()
     {
-        if (CompareTag("Robot") && collision.gameObject.CompareTag("Player"))
+        robotsCounter = FindAnyObjectByType<RobotsCounter>();
+        if (robotsCounter == null)
         {
+            Debug.LogError("Robot no encuentra un RobotsCounter para registrar su destrucción.", this);
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (!hasBeenCounted && CompareTag("Robot") && collision.gameObject.CompareTag("Player"))
+        {
+            hasBeenCounted = true;
             Destroy(gameObject);
-            gameManager.updateCounter();
+            robotsCounter?.RegisterRobotDestroyed();
         }
     }
 }
