@@ -1,0 +1,7 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="BackgroundContainer" style="flex-grow: 1; width: 100%; height: 100%; position: absolute;">
+        <ui:VisualElement name="CounterBackground" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/fondo_contador.png?fileID=-4973222926011335479&amp;guid=a8a53cb7a99cdaf4d99a716c58094c88&amp;type=3#fondo_contador_0&quot;);">
+            <ui:Label text="Robots:" name="CounterLabel" style="position: absolute; height: 63px; width: 229px; top: 17px; left: 38px; color: rgb(255, 255, 255); font-size: 39px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-text-align: middle-left; white-space: normal;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

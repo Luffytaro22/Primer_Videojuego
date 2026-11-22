@@ -9,11 +9,16 @@ public class GameManager : MonoBehaviour
     private int currentHealth;
     private float fullTankHeight;
     private bool isOxygenTankInitialized;
+    private Label robotsLabel;
+    private int robotsCounter;
 
     private void Start()
     {
         UIDocument uiDocument = GetComponent<UIDocument>();
         oxygenTank = uiDocument.rootVisualElement.Q<VisualElement>("TankOxygen");
+        robotsLabel = uiDocument.rootVisualElement.Q<Label>("CounterLabel");
+        robotsCounter = 0;
+        updateCounterLabel();
         if (oxygenTank == null)
         {
             Debug.LogError("GameManager no encuentra el VisualElement TankOxygen.", this);
@@ -69,5 +74,16 @@ public class GameManager : MonoBehaviour
 
         float healthRatio = maximumHealth > 0 ? (float)health / maximumHealth : 0f;
         oxygenTank.style.height = new Length(fullTankHeight * Mathf.Clamp01(healthRatio), LengthUnit.Pixel);
+    }
+
+    public void updateCounter()
+    {
+        robotsCounter++;
+        updateCounterLabel();
+    }
+
+    public void updateCounterLabel()
+    {
+        robotsLabel.text = $"Robots: {robotsCounter}";
     }
 }
