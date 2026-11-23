@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class VictoryMenu : MonoBehaviour
@@ -6,6 +7,7 @@ public class VictoryMenu : MonoBehaviour
     private UIDocument uiDocument;
     private Label deathsLabel;
     private Label timeLabel;
+    private Button buttonMainMenu;
 
     private void Start()
     {
@@ -18,6 +20,7 @@ public class VictoryMenu : MonoBehaviour
 
         deathsLabel = uiDocument.rootVisualElement.Q<Label>("deathStats");
         timeLabel = uiDocument.rootVisualElement.Q<Label>("timeStats");
+        buttonMainMenu = uiDocument.rootVisualElement.Q<Button>("buttonMainMenu");
         if (deathsLabel == null)
         {
             Debug.LogError("VictoryMenu no encuentra el Label deathStats.", this);
@@ -30,6 +33,7 @@ public class VictoryMenu : MonoBehaviour
 
         DisplayDeaths();
         DisplayTime();
+        buttonMainMenu.clicked += MainMenuUI;
     }
 
     private void DisplayDeaths()
@@ -51,5 +55,10 @@ public class VictoryMenu : MonoBehaviour
         int minutes = totalSeconds / 60;
         int seconds = totalSeconds % 60;
         timeLabel.text = $"Time: {minutes:00}:{seconds:00}";
+    }
+
+    private void MainMenuUI()
+    {
+        SceneManager.LoadScene("MainMenu");
     }
 }
