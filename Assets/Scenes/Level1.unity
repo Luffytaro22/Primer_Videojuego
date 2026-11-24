@@ -5651,7 +5651,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b37c68a8104e49758ddfab20f1096e42, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarView
 --- !u!114 &1649740284
 MonoBehaviour:
@@ -5663,7 +5663,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c4cf794d98304f0caaf2ce961d37a763, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobotsCounter
 --- !u!114 &1649740285
 MonoBehaviour:
@@ -5675,7 +5675,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d58417bc19da4e17828c14629a795efa, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobotCounterView
 --- !u!114 &1649740286
 MonoBehaviour:
@@ -5687,7 +5687,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b8e88bc1ff094b4ebd767d02c88f1de, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelTimer
 --- !u!1001 &1894548815
 PrefabInstance:
@@ -5697,6 +5697,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1056416337109844306, guid: 23411fd37312ada4e9d2e38726bb5e32, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: dbe1e6008013fd14cb145bb9056859b5, type: 2}
     - target: {fileID: 4213825187057848479, guid: 23411fd37312ada4e9d2e38726bb5e32, type: 3}
       propertyPath: m_LocalPosition.x
       value: 403.65
