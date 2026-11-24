@@ -26,6 +26,7 @@ public class Player : MonoBehaviour
     public InputAction attackAction;
 
     public int projectileDamage = 10;
+    public int spikeDamage = 10;
 
     [Header("Movimiento")]
     public float speed = 12f;
@@ -315,7 +316,7 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Enemy 1 projectile"))
+        if (other.CompareTag("Enemy 1 projectile") || other.CompareTag("Spike"))
         {
             hasBeenHit = true;
             if (animator != null)
@@ -325,10 +326,17 @@ public class Player : MonoBehaviour
 
             if (playerHealth != null)
             {
-                playerHealth.TakeDamage(projectileDamage);
+                if (other.CompareTag("Enemy 1 projectile"))
+                {
+                    playerHealth.TakeDamage(projectileDamage);
+                    Destroy(other.gameObject);
+                }
+                else if (other.CompareTag("Spike"))
+                {
+                    playerHealth.TakeDamage(spikeDamage);
+                }
             }
 
-            Destroy(other.gameObject);
         }
     }
 

@@ -10,6 +10,7 @@ TagManager:
   - Enemy 1 Proyectile
   - Enemy 1 projectile
   - Scythe
+  - Spike
   layers:
   - Default
   - TransparentFX
