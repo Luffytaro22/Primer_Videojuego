@@ -211,4 +211,4 @@ MonoBehaviour:
   attackCooldown: 1
   projectileSpawnOffset: 1
   projectileLifetime: 4
-  maxHealth: 100
+  maxHealth: 10
