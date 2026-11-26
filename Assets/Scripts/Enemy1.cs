@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -18,6 +19,8 @@ public class Enemy1 : MonoBehaviour
     [Header("Vida")]
     public float maxHealth;
     private float currentHealth;
+    public event Action<Enemy1> Defeated;
+    public bool IsDefeated { get; private set; }
 
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
@@ -199,6 +202,11 @@ public class Enemy1 : MonoBehaviour
 
     public void ReduceHealth(float damage)
     {
+        if (IsDefeated)
+        {
+            return;
+        }
+
         currentHealth -= damage;
         if (pendingAttackCoroutine != null)
         {
@@ -208,6 +216,8 @@ public class Enemy1 : MonoBehaviour
 
         if(currentHealth <= 0)
         {
+            IsDefeated = true;
+            Defeated?.Invoke(this);
             Destroy(gameObject);
             return;
         }
