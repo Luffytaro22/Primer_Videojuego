@@ -3,17 +3,21 @@ using UnityEngine;
 public class ScytheDamage : MonoBehaviour
 {
     public float damage = 10;
-    private Enemy1 enemy1;
 
-  private void Start()
-  {
-    enemy1 = FindAnyObjectByType<Enemy1>();
-  }
-  private void OnTriggerEnter2D(Collider2D collision)
-  {
-    if(collision.CompareTag("Enemy 1"))
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (!collision.CompareTag("Enemy 1"))
         {
-            enemy1.ReduceHealth(damage);
+            return;
         }
-  }
+
+        Enemy1 enemy = collision.GetComponentInParent<Enemy1>();
+        if (enemy == null)
+        {
+            Debug.LogError("ScytheDamage encontró un objeto con tag Enemy 1 sin componente Enemy1.", collision);
+            return;
+        }
+
+        enemy.ReduceHealth(damage);
+    }
 }
