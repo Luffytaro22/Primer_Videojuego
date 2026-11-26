@@ -7,8 +7,11 @@ public class GameManager : MonoBehaviour
     public static int PlayerDeaths { get; private set; }
 
     private PlayerHealth playerHealth;
+    private Player player;
     private RobotsCounter robotsCounter;
     private LevelTimer levelTimer;
+    private Vector3 playerSpawnPosition;
+    private Quaternion playerSpawnRotation;
     private bool isTransitioning;
 
     public static void ResetRunStats()
@@ -30,6 +33,16 @@ public class GameManager : MonoBehaviour
         else
         {
             playerHealth.Died += OnPlayerDied;
+            player = playerHealth.GetComponent<Player>();
+            if (player == null)
+            {
+                Debug.LogError("GameManager no encuentra un Player en el objeto de PlayerHealth.", this);
+            }
+            else
+            {
+                playerSpawnPosition = player.transform.position;
+                playerSpawnRotation = player.transform.rotation;
+            }
         }
 
         robotsCounter = FindAnyObjectByType<RobotsCounter>();
@@ -85,7 +98,16 @@ public class GameManager : MonoBehaviour
 
         isTransitioning = true;
         PlayerDeaths++;
-        SceneManager.LoadScene("Level1");
+        if (player == null || playerHealth == null)
+        {
+            Debug.LogError("GameManager no puede respawnear al jugador porque falta Player o PlayerHealth.", this);
+            isTransitioning = false;
+            return;
+        }
+
+        player.Respawn(playerSpawnPosition, playerSpawnRotation);
+        playerHealth.RestoreFullHealth();
+        isTransitioning = false;
     }
 
     private void OnAllRobotsCollected()

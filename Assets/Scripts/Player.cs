@@ -82,6 +82,35 @@ public class Player : MonoBehaviour
         }
     }
 
+    public void Respawn(Vector3 position, Quaternion rotation)
+    {
+        transform.SetPositionAndRotation(position, rotation);
+
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+        }
+
+        moveInput = Vector2.zero;
+        hasJumped = false;
+        hasBeenHit = false;
+        isAttacking = false;
+        hasStartedAttackAnimation = false;
+        groundColliders.Clear();
+        isGrounded = false;
+
+        if (animator != null)
+        {
+            animator.SetBool("isRunning", false);
+            animator.SetBool("hasJumped", false);
+            animator.SetBool("hasHit", false);
+            animator.ResetTrigger("attack");
+            animator.ResetTrigger("attack_right");
+            animator.ResetTrigger("attack_left");
+        }
+    }
+
     private void OnEnable()
     {
 

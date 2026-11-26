@@ -12,6 +12,12 @@ public class PlayerHealth : MonoBehaviour
     public event Action<int, int> HealthChanged;
     public event Action Died;
 
+    public void RestoreFullHealth()
+    {
+        CurrentHealth = maximumHealth;
+        HealthChanged?.Invoke(CurrentHealth, maximumHealth);
+    }
+
     private void Awake()
     {
         maximumHealth = Mathf.Max(1, maximumHealth);
