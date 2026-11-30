@@ -10369,11 +10369,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1510671811052174002, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.859985
+      value: 11.08
       objectReference: {fileID: 0}
     - target: {fileID: 1510671811052174002, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.21133423
+      value: -1.43
       objectReference: {fileID: 0}
     - target: {fileID: 1510671811052174002, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: m_LocalPosition.z
@@ -10547,7 +10547,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1510671811052174002, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.2
+      value: -0.46
       objectReference: {fileID: 0}
     - target: {fileID: 1510671811052174002, guid: ae898dd7385a239458746b38ac84aa24, type: 3}
       propertyPath: m_LocalPosition.z
@@ -12443,6 +12443,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -3117520427261103571, guid: 23411fd37312ada4e9d2e38726bb5e32, type: 3}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3117520427261103571, guid: 23411fd37312ada4e9d2e38726bb5e32, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: fa55eaa5bec9a284f86c7b0375e1f458, type: 3}
     - target: {fileID: 1056416337109844306, guid: 23411fd37312ada4e9d2e38726bb5e32, type: 3}
       propertyPath: m_Material
       value: 
