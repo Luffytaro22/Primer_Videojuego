@@ -34,6 +34,7 @@ public class Enemy1 : MonoBehaviour
     private RigidbodyConstraints2D initialConstraints;
     private bool isTakingDamage;
     private bool hitAnimationStarted;
+    private Enemy1AudioController audioController;
 
     private static readonly int AttackStateHash = Animator.StringToHash("attack");
     private static readonly int HitStateHash = Animator.StringToHash("hit");
@@ -48,6 +49,7 @@ public class Enemy1 : MonoBehaviour
         startX = transform.position.x;
         currentHealth = maxHealth;
         nextAttackTime = Time.time + Mathf.Max(2f, attackCooldown);
+        audioController = GetComponent<Enemy1AudioController>();
 
         if (rb == null)
         {
@@ -202,6 +204,7 @@ public class Enemy1 : MonoBehaviour
 
     public void ReduceHealth(float damage)
     {
+        audioController.PlayHit();
         if (IsDefeated)
         {
             return;
