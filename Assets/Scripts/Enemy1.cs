@@ -39,6 +39,15 @@ public class Enemy1 : MonoBehaviour
     private static readonly int AttackStateHash = Animator.StringToHash("attack");
     private static readonly int HitStateHash = Animator.StringToHash("hit");
 
+    private void Awake()
+    {
+        audioController = GetComponent<Enemy1AudioController>();
+        if (audioController == null)
+        {
+            Debug.LogError("Enemy1 requiere un Enemy1AudioController en el mismo objeto.", this);
+        }
+    }
+
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -49,7 +58,6 @@ public class Enemy1 : MonoBehaviour
         startX = transform.position.x;
         currentHealth = maxHealth;
         nextAttackTime = Time.time + Mathf.Max(2f, attackCooldown);
-        audioController = GetComponent<Enemy1AudioController>();
 
         if (rb == null)
         {
@@ -204,7 +212,6 @@ public class Enemy1 : MonoBehaviour
 
     public void ReduceHealth(float damage)
     {
-        audioController.PlayHit();
         if (IsDefeated)
         {
             return;
@@ -220,9 +227,19 @@ public class Enemy1 : MonoBehaviour
         if(currentHealth <= 0)
         {
             IsDefeated = true;
+            if (audioController != null)
+            {
+                audioController.PlayDefeat();
+            }
+
             Defeated?.Invoke(this);
             Destroy(gameObject);
             return;
+        }
+
+        if (audioController != null)
+        {
+            audioController.PlayHit();
         }
 
         if (animator != null)
