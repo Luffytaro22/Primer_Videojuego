@@ -53,9 +53,11 @@ public class Player : MonoBehaviour
     private bool hasStartedAttackAnimation;
     private readonly HashSet<Collider2D> groundColliders = new HashSet<Collider2D>();
     private PlayerHealth playerHealth;
+    
 
     private void Awake()
     {
+        
         scytheLayerObjects = new GameObject[ScytheLayerObjectNames.Length];
         for (int i = 0; i < ScytheLayerObjectNames.Length; i++)
         {

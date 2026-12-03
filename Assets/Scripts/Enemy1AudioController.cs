@@ -13,7 +13,7 @@ public class Enemy1AudioController : MonoBehaviour
             return;
         }
 
-        AudioSource.PlayClipAtPoint(hitSource.clip, hitSource.transform.position, hitSource.volume);
+        hitSource.Play();
     }
 
     public void PlayDefeat()

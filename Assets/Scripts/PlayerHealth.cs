@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
@@ -11,6 +12,7 @@ public class PlayerHealth : MonoBehaviour
 
     public event Action<int, int> HealthChanged;
     public event Action Died;
+    private PlayerAudioController audioController;
 
     public void RestoreFullHealth()
     {
@@ -22,6 +24,7 @@ public class PlayerHealth : MonoBehaviour
     {
         maximumHealth = Mathf.Max(1, maximumHealth);
         CurrentHealth = maximumHealth;
+        audioController = GetComponent<PlayerAudioController>();
     }
 
     public void TakeDamage(int damage)
@@ -29,6 +32,11 @@ public class PlayerHealth : MonoBehaviour
         if (damage <= 0 || CurrentHealth <= 0)
         {
             return;
+        }
+
+        if (audioController != null)
+        {
+            audioController.PlayHit();
         }
 
         CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
