@@ -305,6 +305,29 @@ public class Player : MonoBehaviour
         animator.SetLayerWeight(scytheRightLayerIndex, facingRight ? 1f : 0f);
     }
 
+    public void PlayScytheLeftSound()
+    {
+        PlayScytheSound("Layer_Scythe_Left");
+    }
+
+    public void PlayScytheRightSound()
+    {
+        PlayScytheSound("Layer_Scythe_Right");
+    }
+
+    private void PlayScytheSound(string layerName)
+    {
+        Transform layer = transform.Find(layerName);
+        AudioSource audioSource = layer != null ? layer.GetComponent<AudioSource>() : null;
+        if (audioSource == null || audioSource.clip == null)
+        {
+            Debug.LogError($"Player requiere un AudioSource con clip en {layerName}.", this);
+            return;
+        }
+
+        audioSource.Play();
+    }
+
     void LateUpdate()
     {
         foreach (SpriteRenderer childSpriteRenderer in childSpriteRenderers)
