@@ -12197,6 +12197,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2495317459572797627, guid: 23411fd37312ada4e9d2e38726bb5e32, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4213825187057848479, guid: 23411fd37312ada4e9d2e38726bb5e32, type: 3}
       propertyPath: m_LocalPosition.x
       value: 482.21

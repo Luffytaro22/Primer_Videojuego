@@ -34,14 +34,14 @@ public class Enemy1 : MonoBehaviour
     private RigidbodyConstraints2D initialConstraints;
     private bool isTakingDamage;
     private bool hitAnimationStarted;
-    private Enemy1AudioController audioController;
+    private AudioController audioController;
 
     private static readonly int AttackStateHash = Animator.StringToHash("attack");
     private static readonly int HitStateHash = Animator.StringToHash("hit");
 
     private void Awake()
     {
-        audioController = GetComponent<Enemy1AudioController>();
+        audioController = GetComponent<AudioController>();
         if (audioController == null)
         {
             Debug.LogError("Enemy1 requiere un Enemy1AudioController en el mismo objeto.", this);

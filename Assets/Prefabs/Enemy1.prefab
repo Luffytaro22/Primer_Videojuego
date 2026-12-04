@@ -273,7 +273,7 @@ GameObject:
   - component: {fileID: 1261142779286677310}
   - component: {fileID: 4331683449607953366}
   - component: {fileID: -2808552873573819617}
-  - component: {fileID: 5927877406397779341}
+  - component: {fileID: 57114879822358943}
   m_Layer: 0
   m_Name: Enemy1
   m_TagString: Enemy 1
@@ -571,7 +571,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &5927877406397779341
+--- !u!114 &57114879822358943
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -580,8 +580,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 7769379801565388217}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab5d8a6eae604a24a8fda18d4333b7e7, type: 3}
+  m_Script: {fileID: 11500000, guid: af360023aee70c84f82154ed5b2facc2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy1AudioController
+  m_EditorClassIdentifier: Assembly-CSharp::AudioController
   hitSource: {fileID: 2961639945694887930}
   defeatSource: {fileID: 1870094811516513111}

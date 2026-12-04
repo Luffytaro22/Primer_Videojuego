@@ -12,7 +12,7 @@ public class PlayerHealth : MonoBehaviour
 
     public event Action<int, int> HealthChanged;
     public event Action Died;
-    private PlayerAudioController audioController;
+    private AudioController audioController;
 
     public void RestoreFullHealth()
     {
@@ -24,7 +24,7 @@ public class PlayerHealth : MonoBehaviour
     {
         maximumHealth = Mathf.Max(1, maximumHealth);
         CurrentHealth = maximumHealth;
-        audioController = GetComponent<PlayerAudioController>();
+        audioController = GetComponent<AudioController>();
     }
 
     public void TakeDamage(int damage)
@@ -45,6 +45,10 @@ public class PlayerHealth : MonoBehaviour
         if (CurrentHealth == 0)
         {
             Died?.Invoke();
+            if(audioController != null)
+            {
+                audioController.PlayDefeat();
+            }
         }
     }
 }

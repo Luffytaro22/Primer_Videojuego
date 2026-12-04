@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Enemy1AudioController : MonoBehaviour
+public class AudioController : MonoBehaviour
 {
     public AudioSource hitSource;
     public AudioSource defeatSource;
@@ -9,7 +9,7 @@ public class Enemy1AudioController : MonoBehaviour
     {
         if (hitSource == null || hitSource.clip == null)
         {
-            Debug.LogError("Enemy1AudioController requiere un AudioSource con un clip asignado.", this);
+            Debug.LogError("AudioController requiere un AudioSource con un clip asignado.", this);
             return;
         }
 
@@ -20,7 +20,7 @@ public class Enemy1AudioController : MonoBehaviour
     {
         if (defeatSource == null || defeatSource.clip == null)
         {
-            Debug.LogError("Enemy1AudioController requiere un AudioSource con un clip de derrota asignado.", this);
+            Debug.LogError("AudioController requiere un AudioSource con un clip de derrota asignado.", this);
             return;
         }
 
