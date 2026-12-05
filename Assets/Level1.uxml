@@ -1,6 +1,8 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="PlayerDialogue" src="project://database/Assets/PlayerDialogue.uxml?fileID=9197481963319205126&amp;guid=5e509d3bc6d05914f8efc4e2483d37e1&amp;type=3#PlayerDialogue"/>
     <ui:Template name="PlayerHealth" src="project://database/Assets/PlayerHealth.uxml?fileID=9197481963319205126&amp;guid=ca19a91bb1e9f7846bc1d57d00f208a7&amp;type=3#PlayerHealth"/>
     <ui:Template name="RobotsCounter" src="project://database/Assets/RobotsCounter.uxml?fileID=9197481963319205126&amp;guid=fb99bbd1c28b9884fb8c592dbba2d841&amp;type=3#RobotsCounter"/>
     <ui:Instance template="PlayerHealth" name="HealthContainer" style="top: 0%; left: 1%; bottom: auto; right: auto; width: auto; height: auto;"/>
     <ui:Instance template="RobotsCounter" name="RobotsContainer" style="left: 83%; overflow: visible; visibility: visible; display: flex; opacity: 1; height: 10%; right: -941px; width: 15%; top: 2%;"/>
+    <ui:Instance template="PlayerDialogue" name="PlayerDialogueContainer" style="top: 762px; left: 1032px; position: absolute; height: 320px; width: 880px;"/>
 </ui:UXML>
