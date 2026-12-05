@@ -53,11 +53,12 @@ public class Player : MonoBehaviour
     private bool hasStartedAttackAnimation;
     private readonly HashSet<Collider2D> groundColliders = new HashSet<Collider2D>();
     private PlayerHealth playerHealth;
+    private AudioController audioController;
     
 
     private void Awake()
     {
-        
+        audioController = GetComponent<AudioController>();
         scytheLayerObjects = new GameObject[ScytheLayerObjectNames.Length];
         for (int i = 0; i < ScytheLayerObjectNames.Length; i++)
         {
@@ -343,6 +344,10 @@ public class Player : MonoBehaviour
 
     void EjecutarSalto()
     {
+        if(audioController != null)
+        {
+            audioController.PlayJump();
+        }
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         hasJumped = true;
         isGrounded = false;

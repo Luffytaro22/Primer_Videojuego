@@ -4,6 +4,7 @@ public class AudioController : MonoBehaviour
 {
     public AudioSource hitSource;
     public AudioSource defeatSource;
+    public AudioSource jumpSource;
 
     public void PlayHit()
     {
@@ -25,5 +26,16 @@ public class AudioController : MonoBehaviour
         }
 
         AudioSource.PlayClipAtPoint(defeatSource.clip, defeatSource.transform.position, defeatSource.volume);
+    }
+
+    public void PlayJump()
+    {
+        if (jumpSource == null || jumpSource.clip == null)
+        {
+            Debug.LogError("AudioController requiere un AudioSource con un clip asignado.", this);
+            return;
+        }
+
+        AudioSource.PlayClipAtPoint(jumpSource.clip, jumpSource.transform.position, jumpSource.volume);
     }
 }
