@@ -1,0 +1,138 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+[RequireComponent(typeof(UIDocument))]
+public class PlayerDialogueController : MonoBehaviour
+{
+    [SerializeField] private string initialSpeaker = "Sistema";
+    [SerializeField] private string initialMessage = "Reúne todos los robots para abrir la salida.";
+    [SerializeField, Min(0f)] private float secondsPerCharacter = 0.04f;
+
+    private Label nameLabel;
+    private Label dialogueLabel;
+    private readonly Queue<DialogueLine> dialogueQueue = new Queue<DialogueLine>();
+    private Coroutine dialogueCoroutine;
+    private bool isPlayingDialogue;
+    private bool isWaitingForAdvance;
+    private bool advanceRequested;
+
+    private void OnEnable()
+    {
+        UIDocument uiDocument = GetComponent<UIDocument>();
+        nameLabel = uiDocument.rootVisualElement.Q<Label>("NameLabel");
+        dialogueLabel = uiDocument.rootVisualElement.Q<Label>("DialogueLabel");
+
+        if (nameLabel == null || dialogueLabel == null)
+        {
+            Debug.LogError("PlayerDialogueController no encuentra los Labels NameLabel y DialogueLabel.", this);
+            return;
+        }
+
+        ShowDialogue(initialSpeaker, initialMessage);
+        QueueDialogue(initialSpeaker, "Hola, este es un nuevo diálogo.");
+    }
+
+    private void OnDisable()
+    {
+        StopDialogueSequence();
+    }
+
+    private void Update()
+    {
+        if (isWaitingForAdvance && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            advanceRequested = true;
+        }
+    }
+
+    public void ShowDialogue(string speaker, string message)
+    {
+        if (nameLabel == null || dialogueLabel == null)
+        {
+            Debug.LogError("PlayerDialogueController no está inicializado y no puede mostrar el diálogo.", this);
+            return;
+        }
+
+        StopDialogueSequence();
+        QueueDialogue(speaker, message);
+    }
+
+    public void QueueDialogue(string speaker, string message)
+    {
+        if (nameLabel == null || dialogueLabel == null)
+        {
+            Debug.LogError("PlayerDialogueController no está inicializado y no puede poner el diálogo en cola.", this);
+            return;
+        }
+
+        dialogueQueue.Enqueue(new DialogueLine(speaker, message));
+        if (!isPlayingDialogue)
+        {
+            isPlayingDialogue = true;
+            dialogueCoroutine = StartCoroutine(PlayDialogueQueue());
+        }
+    }
+
+    private IEnumerator PlayDialogueQueue()
+    {
+        while (dialogueQueue.Count > 0)
+        {
+            DialogueLine line = dialogueQueue.Dequeue();
+            nameLabel.text = line.Speaker;
+            dialogueLabel.text = string.Empty;
+            yield return StartCoroutine(RevealMessage(line.Message));
+
+            isWaitingForAdvance = true;
+            advanceRequested = false;
+            yield return new WaitUntil(() => advanceRequested);
+            isWaitingForAdvance = false;
+        }
+
+        dialogueCoroutine = null;
+        isPlayingDialogue = false;
+    }
+
+    private IEnumerator RevealMessage(string message)
+    {
+        float characterDelay = Mathf.Max(0f, secondsPerCharacter);
+
+        for (int visibleCharacters = 1; visibleCharacters <= message.Length; visibleCharacters++)
+        {
+            dialogueLabel.text = message.Substring(0, visibleCharacters);
+
+            if (visibleCharacters < message.Length)
+            {
+                yield return new WaitForSecondsRealtime(characterDelay);
+            }
+        }
+    }
+
+    private void StopDialogueSequence()
+    {
+        if (dialogueCoroutine != null)
+        {
+            StopCoroutine(dialogueCoroutine);
+            dialogueCoroutine = null;
+        }
+
+        dialogueQueue.Clear();
+        isPlayingDialogue = false;
+        isWaitingForAdvance = false;
+        advanceRequested = false;
+    }
+
+    private sealed class DialogueLine
+    {
+        public string Speaker { get; }
+        public string Message { get; }
+
+        public DialogueLine(string speaker, string message)
+        {
+            Speaker = speaker;
+            Message = message;
+        }
+    }
+}

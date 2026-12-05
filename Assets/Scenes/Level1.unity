@@ -11636,6 +11636,7 @@ GameObject:
   - component: {fileID: 1649740284}
   - component: {fileID: 1649740285}
   - component: {fileID: 1649740286}
+  - component: {fileID: 1649740287}
   m_Layer: 5
   m_Name: UIDocument
   m_TagString: Untagged
@@ -11741,6 +11742,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b8e88bc1ff094b4ebd767d02c88f1de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelTimer
+--- !u!114 &1649740287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649740279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a21c8c0c6a9c46c4b397bd0347e83c12, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDialogueController
+  initialSpeaker: Sistema
+  initialMessage: Reúne todos los robots para abrir la salida.
+  secondsPerCharacter: 0.04
 --- !u!1001 &1692381448
 PrefabInstance:
   m_ObjectHideFlags: 0
