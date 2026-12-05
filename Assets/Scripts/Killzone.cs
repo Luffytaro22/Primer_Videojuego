@@ -27,6 +27,16 @@ public class Killzone : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            AudioController audioController = other.GetComponentInParent<AudioController>();
+            if (audioController == null)
+            {
+                Debug.LogError("Killzone no encuentra un AudioController para reproducir el sonido de derrota.", other);
+            }
+            else
+            {
+                audioController.PlayDefeat();
+            }
+
             gameManager?.HandlePlayerDeath();
         }
     }
