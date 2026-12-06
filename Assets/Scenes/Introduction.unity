@@ -279,6 +279,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 026eb9955bcd872458076bbd83b88438, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IntroductionScene
+  introductionTexts:
+  - Hola. Este es un texto
+  - Este es otro texto
+  secondsPerCharacter: 0.04
+  textDisplayDuration: 3
+  secondsBetweenTexts: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

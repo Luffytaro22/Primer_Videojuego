@@ -87,7 +87,7 @@ public class PlayerDialogueController : MonoBehaviour
             DialogueLine line = dialogueQueue.Dequeue();
             nameLabel.text = line.Speaker;
             dialogueLabel.text = string.Empty;
-            yield return StartCoroutine(RevealMessage(line.Message));
+            yield return StartCoroutine(RevealMessage(dialogueLabel, line.Message, secondsPerCharacter));
 
             isWaitingForAdvance = true;
             advanceRequested = false;
@@ -100,13 +100,13 @@ public class PlayerDialogueController : MonoBehaviour
         isPlayingDialogue = false;
     }
 
-    private IEnumerator RevealMessage(string message)
+    internal static IEnumerator RevealMessage(Label targetLabel, string message, float secondsPerCharacter)
     {
         float characterDelay = Mathf.Max(0f, secondsPerCharacter);
 
         for (int visibleCharacters = 1; visibleCharacters <= message.Length; visibleCharacters++)
         {
-            dialogueLabel.text = message.Substring(0, visibleCharacters);
+            targetLabel.text = message.Substring(0, visibleCharacters);
 
             if (visibleCharacters < message.Length)
             {
