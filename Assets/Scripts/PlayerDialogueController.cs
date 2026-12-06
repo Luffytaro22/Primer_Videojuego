@@ -11,6 +11,7 @@ public class PlayerDialogueController : MonoBehaviour
     [SerializeField] private string initialMessage = "Reúne todos los robots para abrir la salida.";
     [SerializeField, Min(0f)] private float secondsPerCharacter = 0.04f;
 
+    private VisualElement dialogueContainer;
     private Label nameLabel;
     private Label dialogueLabel;
     private readonly Queue<DialogueLine> dialogueQueue = new Queue<DialogueLine>();
@@ -22,12 +23,14 @@ public class PlayerDialogueController : MonoBehaviour
     private void OnEnable()
     {
         UIDocument uiDocument = GetComponent<UIDocument>();
-        nameLabel = uiDocument.rootVisualElement.Q<Label>("NameLabel");
-        dialogueLabel = uiDocument.rootVisualElement.Q<Label>("DialogueLabel");
+        VisualElement root = uiDocument.rootVisualElement;
+        dialogueContainer = root.Q<VisualElement>("PlayerDialogueContainer");
+        nameLabel = root.Q<Label>("NameLabel");
+        dialogueLabel = root.Q<Label>("DialogueLabel");
 
-        if (nameLabel == null || dialogueLabel == null)
+        if (dialogueContainer == null || nameLabel == null || dialogueLabel == null)
         {
-            Debug.LogError("PlayerDialogueController no encuentra los Labels NameLabel y DialogueLabel.", this);
+            Debug.LogError("PlayerDialogueController no encuentra BackgroundContainer ni los Labels NameLabel y DialogueLabel.", this);
             return;
         }
 
@@ -50,7 +53,7 @@ public class PlayerDialogueController : MonoBehaviour
 
     public void ShowDialogue(string speaker, string message)
     {
-        if (nameLabel == null || dialogueLabel == null)
+        if (dialogueContainer == null || nameLabel == null || dialogueLabel == null)
         {
             Debug.LogError("PlayerDialogueController no está inicializado y no puede mostrar el diálogo.", this);
             return;
@@ -62,12 +65,13 @@ public class PlayerDialogueController : MonoBehaviour
 
     public void QueueDialogue(string speaker, string message)
     {
-        if (nameLabel == null || dialogueLabel == null)
+        if (dialogueContainer == null || nameLabel == null || dialogueLabel == null)
         {
             Debug.LogError("PlayerDialogueController no está inicializado y no puede poner el diálogo en cola.", this);
             return;
         }
 
+        dialogueContainer.style.display = DisplayStyle.Flex;
         dialogueQueue.Enqueue(new DialogueLine(speaker, message));
         if (!isPlayingDialogue)
         {
@@ -91,6 +95,7 @@ public class PlayerDialogueController : MonoBehaviour
             isWaitingForAdvance = false;
         }
 
+        dialogueContainer.style.display = DisplayStyle.None;
         dialogueCoroutine = null;
         isPlayingDialogue = false;
     }
