@@ -1,0 +1,8 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="IntroductionBackgroundContainer" style="flex-grow: 1; background-image: none;">
+        <ui:VisualElement name="IntroductionLayer4" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/Background_text_layer4.jpg?fileID=21300000&amp;guid=580b91958fc367447aeacf5ea7cd2300&amp;type=3#Background_text_layer4&quot;); position: absolute; height: 1080px; width: 1922px;"/>
+        <ui:VisualElement name="IntroductionLayer3" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/Background_text_layer3.jpg?fileID=21300000&amp;guid=3b236e6c1702cfa4e8ac8cba82e9b1e6&amp;type=3#Background_text_layer3&quot;); position: absolute; height: 1077px; width: 1924px;"/>
+        <ui:VisualElement name="IntroductionLayer1" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/Background_text_layer1.jpg?fileID=21300000&amp;guid=bdf00be869bb47442aa8bac8b95a251b&amp;type=3#Background_text_layer1&quot;); position: absolute; height: 1082px; width: 1920px;"/>
+        <ui:Label text="Label" name="IntroductionLabel" style="position: absolute; height: 580px; width: 1174px; top: 218px; left: 354px; color: rgb(255, 255, 255); -unity-text-align: middle-center; font-size: 40px; white-space: normal;"/>
+    </ui:VisualElement>
+</ui:UXML>
