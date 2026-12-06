@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 [RequireComponent(typeof(UIDocument))]
@@ -12,6 +13,8 @@ public class IntroductionScene : MonoBehaviour
 
     private Label introductionLabel;
     private Coroutine introductionCoroutine;
+    private bool isWaitingForFinalClick;
+    private bool finalTextClicked;
 
     private void OnEnable()
     {
@@ -22,6 +25,7 @@ public class IntroductionScene : MonoBehaviour
             return;
         }
 
+        introductionLabel.RegisterCallback<ClickEvent>(OnIntroductionLabelClicked);
         introductionLabel.text = string.Empty;
         if (introductionTexts == null || introductionTexts.Length == 0)
         {
@@ -33,11 +37,19 @@ public class IntroductionScene : MonoBehaviour
 
     private void OnDisable()
     {
+        if (introductionLabel != null)
+        {
+            introductionLabel.UnregisterCallback<ClickEvent>(OnIntroductionLabelClicked);
+        }
+
         if (introductionCoroutine != null)
         {
             StopCoroutine(introductionCoroutine);
             introductionCoroutine = null;
         }
+
+        isWaitingForFinalClick = false;
+        finalTextClicked = false;
     }
 
     private IEnumerator PlayIntroduction()
@@ -48,15 +60,31 @@ public class IntroductionScene : MonoBehaviour
                 introductionLabel,
                 introductionTexts[i],
                 secondsPerCharacter));
+
+            if (i == introductionTexts.Length - 1)
+            {
+                finalTextClicked = false;
+                isWaitingForFinalClick = true;
+                yield return new WaitUntil(() => finalTextClicked);
+                isWaitingForFinalClick = false;
+                SceneManager.LoadScene("Level1");
+                yield break;
+            }
+
             yield return new WaitForSecondsRealtime(Mathf.Max(0f, textDisplayDuration));
 
             introductionLabel.text = string.Empty;
-            if (i < introductionTexts.Length - 1)
-            {
-                yield return new WaitForSecondsRealtime(Mathf.Max(0f, secondsBetweenTexts));
-            }
+            yield return new WaitForSecondsRealtime(Mathf.Max(0f, secondsBetweenTexts));
         }
 
         introductionCoroutine = null;
+    }
+
+    private void OnIntroductionLabelClicked(ClickEvent clickEvent)
+    {
+        if (isWaitingForFinalClick)
+        {
+            finalTextClicked = true;
+        }
     }
 }
