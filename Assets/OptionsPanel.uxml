@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xsi:noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd"
+>
+    <Style src="project://database/Assets/OptionsPanel.uss?fileID=7433441132597879392&amp;guid=ae83e4cfb6574e7cbfb53a39ec1cb455&amp;type=3#OptionsPanel" />
+    <ui:VisualElement name="options-overlay" class="options-overlay">
+        <ui:VisualElement name="options-panel" class="options-panel">
+            <ui:Label text="OPCIONES" class="options-title" />
+
+            <ui:VisualElement class="volume-setting">
+                <ui:VisualElement class="volume-setting__header">
+                    <ui:Label text="MÚSICA" class="volume-label" />
+                    <ui:Label name="music-volume-value" text="100%" class="volume-value" />
+                </ui:VisualElement>
+                <ui:Slider name="music-volume" low-value="0" high-value="1" value="1" class="volume-slider" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="volume-setting">
+                <ui:VisualElement class="volume-setting__header">
+                    <ui:Label text="EFECTOS DE SONIDO" class="volume-label" />
+                    <ui:Label name="sfx-volume-value" text="100%" class="volume-value" />
+                </ui:VisualElement>
+                <ui:Slider name="sfx-volume" low-value="0" high-value="1" value="1" class="volume-slider" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

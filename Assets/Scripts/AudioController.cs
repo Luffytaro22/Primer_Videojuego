@@ -6,6 +6,20 @@ public class AudioController : MonoBehaviour
     public AudioSource defeatSource;
     public AudioSource jumpSource;
 
+    private void Awake()
+    {
+        AudioVolumeSettings.RegisterSource(hitSource, AudioVolumeChannel.SoundEffects);
+        AudioVolumeSettings.RegisterSource(defeatSource, AudioVolumeChannel.SoundEffects);
+        AudioVolumeSettings.RegisterSource(jumpSource, AudioVolumeChannel.SoundEffects);
+    }
+
+    private void OnDestroy()
+    {
+        AudioVolumeSettings.UnregisterSource(hitSource);
+        AudioVolumeSettings.UnregisterSource(defeatSource);
+        AudioVolumeSettings.UnregisterSource(jumpSource);
+    }
+
     public void PlayHit()
     {
         if (hitSource == null || hitSource.clip == null)

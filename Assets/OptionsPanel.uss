@@ -1,0 +1,74 @@
+.options-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(10, 8, 24, 0.78);
+}
+
+.options-panel {
+    width: 520px;
+    padding: 36px 44px;
+    background-color: rgba(43, 32, 94, 0.96);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+    border-bottom-left-radius: 16px;
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-left-color: rgba(255, 255, 255, 0.75);
+    border-right-color: rgba(255, 255, 255, 0.75);
+    border-top-color: rgba(255, 255, 255, 0.75);
+    border-bottom-color: rgba(255, 255, 255, 0.75);
+}
+
+.options-title {
+    align-self: center;
+    margin-bottom: 28px;
+    color: white;
+    font-size: 34px;
+    -unity-font-style: bold;
+}
+
+.volume-setting {
+    margin-top: 10px;
+    margin-bottom: 18px;
+}
+
+.volume-setting__header {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.volume-label,
+.volume-value {
+    color: white;
+    font-size: 18px;
+}
+
+.volume-slider {
+    height: 30px;
+}
+
+.volume-slider .unity-base-slider__tracker {
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+.volume-slider .unity-base-slider__dragger {
+    height: 8px;
+    background-color: rgb(139, 116, 255);
+}
+
+.volume-slider .unity-base-slider__thumb {
+    width: 18px;
+    height: 18px;
+    background-color: white;
+    border-radius: 9px;
+}

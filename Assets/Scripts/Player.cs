@@ -54,6 +54,7 @@ public class Player : MonoBehaviour
     private readonly HashSet<Collider2D> groundColliders = new HashSet<Collider2D>();
     private PlayerHealth playerHealth;
     private AudioController audioController;
+    private readonly List<AudioSource> registeredScytheSources = new List<AudioSource>();
     
 
     private void Awake()
@@ -71,6 +72,12 @@ public class Player : MonoBehaviour
 
             scytheLayerObjects[i] = layer.gameObject;
             layer.gameObject.SetActive(false);
+
+            foreach (AudioSource audioSource in layer.GetComponentsInChildren<AudioSource>(true))
+            {
+                AudioVolumeSettings.RegisterSource(audioSource, AudioVolumeChannel.SoundEffects);
+                registeredScytheSources.Add(audioSource);
+            }
         }
     }
 
@@ -155,6 +162,11 @@ public class Player : MonoBehaviour
 
     private void OnDestroy()
     {
+        foreach (AudioSource audioSource in registeredScytheSources)
+        {
+            AudioVolumeSettings.UnregisterSource(audioSource);
+        }
+
         moveHorizontalAction?.Dispose();
         jumpAction?.Dispose();
         attackAction?.Dispose();
