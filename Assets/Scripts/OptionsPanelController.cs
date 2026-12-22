@@ -8,14 +8,27 @@ public class OptionsPanelController : MonoBehaviour
     private Slider sfxSlider;
     private Label musicVolumeValue;
     private Label sfxVolumeValue;
+    private VisualElement optionsOverlay;
+    private Button closeButton;
 
     private void OnEnable()
     {
         VisualElement root = GetComponent<UIDocument>().rootVisualElement;
+        optionsOverlay = root.Q<VisualElement>("options-overlay");
         musicSlider = root.Q<Slider>("music-volume");
         sfxSlider = root.Q<Slider>("sfx-volume");
         musicVolumeValue = root.Q<Label>("music-volume-value");
         sfxVolumeValue = root.Q<Label>("sfx-volume-value");
+        closeButton = root.Q<Button>("options-close");
+
+        if (optionsOverlay == null)
+        {
+            Debug.LogError("OptionsPanel requiere un elemento llamado 'options-overlay'.", this);
+        }
+        else
+        {
+            optionsOverlay.style.display = DisplayStyle.None;
+        }
 
         if (musicSlider == null)
         {
@@ -38,6 +51,15 @@ public class OptionsPanelController : MonoBehaviour
             UpdateValueLabel(sfxVolumeValue, AudioVolumeSettings.SoundEffectsVolume);
             sfxSlider.RegisterValueChangedCallback(OnSfxVolumeChanged);
         }
+
+        if (closeButton == null)
+        {
+            Debug.LogError("OptionsPanel requiere un botón llamado 'options-close'.", this);
+        }
+        else
+        {
+            closeButton.clicked += Close;
+        }
     }
 
     private void OnDisable()
@@ -52,7 +74,28 @@ public class OptionsPanelController : MonoBehaviour
             sfxSlider.UnregisterValueChangedCallback(OnSfxVolumeChanged);
         }
 
+        if (closeButton != null)
+        {
+            closeButton.clicked -= Close;
+        }
+
         PlayerPrefs.Save();
+    }
+
+    public void Open()
+    {
+        if (optionsOverlay != null)
+        {
+            optionsOverlay.style.display = DisplayStyle.Flex;
+        }
+    }
+
+    public void Close()
+    {
+        if (optionsOverlay != null)
+        {
+            optionsOverlay.style.display = DisplayStyle.None;
+        }
     }
 
     private void OnMusicVolumeChanged(ChangeEvent<float> evt)

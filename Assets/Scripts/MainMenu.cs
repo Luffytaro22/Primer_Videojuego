@@ -7,6 +7,8 @@ using UnityEngine.UIElements;
 public class MainMenu : MonoBehaviour
 {
     private Button startGameButton;
+    private Button optionsButton;
+    private OptionsPanelController optionsPanelController;
     private VisualElement logoKanji;
     private VisualElement logoOrbita;
     private VisualElement logoMoon;
@@ -34,15 +36,31 @@ public class MainMenu : MonoBehaviour
         UIDocument uiDocument = GetComponent<UIDocument>();
         VisualElement root = uiDocument.rootVisualElement;
         startGameButton = root.Q<Button>("start-game_button");
+        optionsButton = root.Q<Button>("options_button");
+        optionsPanelController = GetComponent<OptionsPanelController>();
         root.schedule.Execute(BeginLogoAnimations).ExecuteLater(100);
 
         if (startGameButton == null)
         {
             Debug.LogError("Could not find the start-game_button in the main menu UI.", this);
-            return;
+        }
+        else
+        {
+            startGameButton.clicked += StartGame;
         }
 
-        startGameButton.clicked += StartGame;
+        if (optionsButton == null)
+        {
+            Debug.LogError("Could not find the options_button in the main menu UI.", this);
+        }
+        else if (optionsPanelController == null)
+        {
+            Debug.LogError("MainMenu requires an OptionsPanelController.", this);
+        }
+        else
+        {
+            optionsButton.clicked += OptionsScene;
+        }
     }
 
     private void BeginLogoAnimations()
@@ -146,11 +164,21 @@ public class MainMenu : MonoBehaviour
         {
             startGameButton.clicked -= StartGame;
         }
+
+        if (optionsButton != null && optionsPanelController != null)
+        {
+            optionsButton.clicked -= optionsPanelController.Open;
+        }
     }
 
     private void StartGame()
     {
         GameManager.ResetRunStats();
         SceneManager.LoadScene("Level1");
+    }
+
+    private void OptionsScene()
+    {
+        SceneManager.LoadScene("Options");
     }
 }

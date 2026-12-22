@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="OptionsPanel" src="project://database/Assets/OptionsPanel.uxml?fileID=9197481963319205126&amp;guid=d28f6bd3fcc604a46a28d626c91094d7&amp;type=3#OptionsPanel"/>
+    <ui:VisualElement name="OpstionsBackground" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/5044161_31755.jpg?fileID=-4747122396170784256&amp;guid=90962ef20ee4d3e45b6b11f709ad35c8&amp;type=3#5044161_31755_0&quot;);">
+        <ui:Instance template="OptionsPanel" style="position: absolute; height: 391px; top: 322px; width: 523px; left: 692px;"/>
+    </ui:VisualElement>
+</ui:UXML>

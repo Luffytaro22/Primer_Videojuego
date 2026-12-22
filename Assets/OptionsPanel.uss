@@ -54,6 +54,7 @@
 
 .volume-slider {
     height: 30px;
+    opacity: 1;
 }
 
 .volume-slider .unity-base-slider__tracker {
@@ -71,4 +72,23 @@
     height: 18px;
     background-color: white;
     border-radius: 9px;
+}
+
+.options-close {
+    align-self: center;
+    min-width: 180px;
+    margin-top: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    color: white;
+    font-size: 18px;
+    background-color: rgb(95, 75, 184);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+}
+
+.options-close:hover {
+    background-color: rgb(119, 98, 213);
 }
