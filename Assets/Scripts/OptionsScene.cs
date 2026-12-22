@@ -10,12 +10,32 @@ public class OptionsScene : MonoBehaviour
     void Start()
     {
         UIDocument uiDocument = GetComponent<UIDocument>();
+        if (uiDocument == null)
+        {
+            Debug.LogError("OptionsScene requiere un UIDocument.", this);
+            return;
+        }
+
         goBackButton = uiDocument.rootVisualElement.Q<UnityEngine.UIElements.Button>("options-close");
 
-        goBackButton.clicked += ToMainMenu;
+        if (goBackButton == null)
+        {
+            Debug.LogError("OptionsScene requiere un botón llamado 'options-close'.", this);
+        }
+        else
+        {
+            goBackButton.clicked += ToMainMenu;
+        }
     }
 
-    
+    private void OnDestroy()
+    {
+        if (goBackButton != null)
+        {
+            goBackButton.clicked -= ToMainMenu;
+        }
+    }
+
     private void ToMainMenu()
     {
         SceneManager.LoadScene("MainMenu");

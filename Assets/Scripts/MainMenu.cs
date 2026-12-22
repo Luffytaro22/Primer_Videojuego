@@ -8,7 +8,6 @@ public class MainMenu : MonoBehaviour
 {
     private Button startGameButton;
     private Button optionsButton;
-    private OptionsPanelController optionsPanelController;
     private VisualElement logoKanji;
     private VisualElement logoOrbita;
     private VisualElement logoMoon;
@@ -37,7 +36,6 @@ public class MainMenu : MonoBehaviour
         VisualElement root = uiDocument.rootVisualElement;
         startGameButton = root.Q<Button>("start-game_button");
         optionsButton = root.Q<Button>("options_button");
-        optionsPanelController = GetComponent<OptionsPanelController>();
         root.schedule.Execute(BeginLogoAnimations).ExecuteLater(100);
 
         if (startGameButton == null)
@@ -52,10 +50,6 @@ public class MainMenu : MonoBehaviour
         if (optionsButton == null)
         {
             Debug.LogError("Could not find the options_button in the main menu UI.", this);
-        }
-        else if (optionsPanelController == null)
-        {
-            Debug.LogError("MainMenu requires an OptionsPanelController.", this);
         }
         else
         {
@@ -165,9 +159,9 @@ public class MainMenu : MonoBehaviour
             startGameButton.clicked -= StartGame;
         }
 
-        if (optionsButton != null && optionsPanelController != null)
+        if (optionsButton != null)
         {
-            optionsButton.clicked -= optionsPanelController.Open;
+            optionsButton.clicked -= OptionsScene;
         }
     }
 
