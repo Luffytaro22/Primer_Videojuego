@@ -151,6 +151,6 @@ public class MainMenu : MonoBehaviour
     private void StartGame()
     {
         GameManager.ResetRunStats();
-        SceneManager.LoadScene("Introduction");
+        SceneManager.LoadScene("Level1");
     }
 }
