@@ -17,7 +17,6 @@
                 </ui:VisualElement>
                 <ui:Slider name="sfx-volume" low-value="0" high-value="1" value="1" class="volume-slider"/>
             </ui:VisualElement>
-            <ui:Button name="options-close" text="Go Back" class="options-close" style="background-color: rgb(0, 0, 0); margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

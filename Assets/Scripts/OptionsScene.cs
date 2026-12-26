@@ -1,12 +1,10 @@
-using Unity.AppUI.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class OptionsScene : MonoBehaviour
 {
-    private UnityEngine.UIElements.Button goBackButton;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private VisualElement goBackButton;
     void Start()
     {
         UIDocument uiDocument = GetComponent<UIDocument>();
@@ -16,15 +14,15 @@ public class OptionsScene : MonoBehaviour
             return;
         }
 
-        goBackButton = uiDocument.rootVisualElement.Q<UnityEngine.UIElements.Button>("options-close");
+        goBackButton = uiDocument.rootVisualElement.Q<VisualElement>("options-close");
 
         if (goBackButton == null)
         {
-            Debug.LogError("OptionsScene requiere un botón llamado 'options-close'.", this);
+            Debug.LogError("OptionsScene requiere un VisualElement llamado 'options-close'.", this);
         }
         else
         {
-            goBackButton.clicked += ToMainMenu;
+            goBackButton.RegisterCallback<ClickEvent>(ToMainMenu);
         }
     }
 
@@ -32,11 +30,11 @@ public class OptionsScene : MonoBehaviour
     {
         if (goBackButton != null)
         {
-            goBackButton.clicked -= ToMainMenu;
+            goBackButton.UnregisterCallback<ClickEvent>(ToMainMenu);
         }
     }
 
-    private void ToMainMenu()
+    private void ToMainMenu(ClickEvent evt)
     {
         SceneManager.LoadScene("MainMenu");
     }
