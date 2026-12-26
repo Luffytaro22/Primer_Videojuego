@@ -8956,6 +8956,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &777333333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592060919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 359d887a4b6e49d0a3df7aec3ab3c9f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioSourceVolumeChannel
+  channel: 0
 --- !u!1001 &813979041
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11638,6 +11651,7 @@ GameObject:
   - component: {fileID: 1649740285}
   - component: {fileID: 1649740286}
   - component: {fileID: 1649740287}
+  - component: {fileID: 1649740288}
   m_Layer: 5
   m_Name: UIDocument
   m_TagString: Untagged
@@ -11753,11 +11767,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a21c8c0c6a9c46c4b397bd0347e83c12, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDialogueController
   initialSpeaker: Sistema
-  initialMessage: Reúne todos los robots para abrir la salida.
+  initialMessage: "Re\xFAne todos los robots para abrir la salida."
   secondsPerCharacter: 0.04
+--- !u!114 &1649740288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649740279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1c86977e28f402588b2e46449320a16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OptionsPanelController
 --- !u!1001 &1692381448
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12998,19 +13024,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 992c17cad107a394baccbbfaeaa23a76, type: 3}
---- !u!114 &777333333
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 592060919}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 359d887a4b6e49d0a3df7aec3ab3c9f2, type: 3}
-  m_Name: ""
-  m_EditorClassIdentifier: Assembly-CSharp::AudioSourceVolumeChannel
-  channel: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

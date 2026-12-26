@@ -2,7 +2,10 @@
     <ui:Template name="PlayerDialogue" src="project://database/Assets/PlayerDialogue.uxml?fileID=9197481963319205126&amp;guid=5e509d3bc6d05914f8efc4e2483d37e1&amp;type=3#PlayerDialogue"/>
     <ui:Template name="PlayerHealth" src="project://database/Assets/PlayerHealth.uxml?fileID=9197481963319205126&amp;guid=ca19a91bb1e9f7846bc1d57d00f208a7&amp;type=3#PlayerHealth"/>
     <ui:Template name="RobotsCounter" src="project://database/Assets/RobotsCounter.uxml?fileID=9197481963319205126&amp;guid=fb99bbd1c28b9884fb8c592dbba2d841&amp;type=3#RobotsCounter"/>
+    <ui:Template name="OptionsPanel" src="project://database/Assets/OptionsPanel.uxml?fileID=9197481963319205126&amp;guid=d28f6bd3fcc604a46a28d626c91094d7&amp;type=3#OptionsPanel"/>
     <ui:Instance template="PlayerHealth" name="HealthContainer" style="top: 0%; left: 1%; bottom: auto; right: auto; width: auto; height: auto;"/>
     <ui:Instance template="RobotsCounter" name="RobotsContainer" style="left: 83%; overflow: visible; visibility: visible; display: flex; opacity: 1; height: 10%; right: -941px; width: 15%; top: 2%;"/>
     <ui:Instance template="PlayerDialogue" name="PlayerDialogueContainer" style="top: 762px; left: 1032px; position: absolute; height: 320px; width: 880px;"/>
+    <ui:Instance template="OptionsPanel" name="OptionsPanelContainer" style="position: absolute; height: 421px; top: 292px; width: 525px; left: 692px;"/>
+    <ui:VisualElement name="SettingsContainer" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/Settings.png?fileID=7886631795410796208&amp;guid=2b75c91a667f8a143b2802335d07c2da&amp;type=3#Settings_0&quot;); width: 115px; height: auto; top: 19px; bottom: 950px; position: absolute; left: 1461px;"/>
 </ui:UXML>

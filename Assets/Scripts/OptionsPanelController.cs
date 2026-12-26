@@ -9,11 +9,14 @@ public class OptionsPanelController : MonoBehaviour
     private Label musicVolumeValue;
     private Label sfxVolumeValue;
     private VisualElement optionsOverlay;
+    private VisualElement settingsContainer;
+    private bool isOpen;
 
     private void OnEnable()
     {
         VisualElement root = GetComponent<UIDocument>().rootVisualElement;
         optionsOverlay = root.Q<VisualElement>("options-overlay");
+        settingsContainer = root.Q<VisualElement>("SettingsContainer");
         musicSlider = root.Q<Slider>("music-volume");
         sfxSlider = root.Q<Slider>("sfx-volume");
         musicVolumeValue = root.Q<Label>("music-volume-value");
@@ -25,7 +28,15 @@ public class OptionsPanelController : MonoBehaviour
         }
         else
         {
-            optionsOverlay.style.display = DisplayStyle.Flex;
+            if (settingsContainer != null)
+            {
+                Close();
+                settingsContainer.RegisterCallback<ClickEvent>(OnSettingsClicked);
+            }
+            else
+            {
+                Open();
+            }
         }
 
         if (musicSlider == null)
@@ -34,6 +45,7 @@ public class OptionsPanelController : MonoBehaviour
         }
         else
         {
+            musicSlider.focusable = false;
             musicSlider.SetValueWithoutNotify(AudioVolumeSettings.MusicVolume);
             UpdateValueLabel(musicVolumeValue, AudioVolumeSettings.MusicVolume);
             musicSlider.RegisterValueChangedCallback(OnMusicVolumeChanged);
@@ -45,6 +57,7 @@ public class OptionsPanelController : MonoBehaviour
         }
         else
         {
+            sfxSlider.focusable = false;
             sfxSlider.SetValueWithoutNotify(AudioVolumeSettings.SoundEffectsVolume);
             UpdateValueLabel(sfxVolumeValue, AudioVolumeSettings.SoundEffectsVolume);
             sfxSlider.RegisterValueChangedCallback(OnSfxVolumeChanged);
@@ -64,6 +77,11 @@ public class OptionsPanelController : MonoBehaviour
             sfxSlider.UnregisterValueChangedCallback(OnSfxVolumeChanged);
         }
 
+        if (settingsContainer != null)
+        {
+            settingsContainer.UnregisterCallback<ClickEvent>(OnSettingsClicked);
+        }
+
         PlayerPrefs.Save();
     }
 
@@ -72,6 +90,7 @@ public class OptionsPanelController : MonoBehaviour
         if (optionsOverlay != null)
         {
             optionsOverlay.style.display = DisplayStyle.Flex;
+            isOpen = true;
         }
     }
 
@@ -80,6 +99,19 @@ public class OptionsPanelController : MonoBehaviour
         if (optionsOverlay != null)
         {
             optionsOverlay.style.display = DisplayStyle.None;
+            isOpen = false;
+        }
+    }
+
+    private void OnSettingsClicked(ClickEvent evt)
+    {
+        if (isOpen)
+        {
+            Close();
+        }
+        else
+        {
+            Open();
         }
     }
 
