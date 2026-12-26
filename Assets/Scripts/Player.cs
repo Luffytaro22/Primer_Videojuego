@@ -203,6 +203,11 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.IsPaused)
+        {
+            return;
+        }
+
         moveInput = moveHorizontalAction.ReadValue<Vector2>();
 
         if (isAttacking)

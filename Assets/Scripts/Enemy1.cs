@@ -95,6 +95,11 @@ public class Enemy1 : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.IsPaused)
+        {
+            return;
+        }
+
         if (animator != null && player != null)
         {
             animator.SetFloat("playerRange", Vector2.Distance(transform.position, player.position));

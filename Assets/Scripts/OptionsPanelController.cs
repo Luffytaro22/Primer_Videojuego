@@ -9,6 +9,7 @@ public class OptionsPanelController : MonoBehaviour
     private Label musicVolumeValue;
     private Label sfxVolumeValue;
     private VisualElement optionsOverlay;
+    private VisualElement optionsPanelContainer;
     private VisualElement settingsContainer;
     private bool isOpen;
 
@@ -16,6 +17,7 @@ public class OptionsPanelController : MonoBehaviour
     {
         VisualElement root = GetComponent<UIDocument>().rootVisualElement;
         optionsOverlay = root.Q<VisualElement>("options-overlay");
+        optionsPanelContainer = root.Q<VisualElement>("OptionsPanelContainer");
         settingsContainer = root.Q<VisualElement>("SettingsContainer");
         musicSlider = root.Q<Slider>("music-volume");
         sfxSlider = root.Q<Slider>("sfx-volume");
@@ -87,6 +89,11 @@ public class OptionsPanelController : MonoBehaviour
 
     public void Open()
     {
+        if (optionsPanelContainer != null)
+        {
+            optionsPanelContainer.style.display = DisplayStyle.Flex;
+        }
+
         if (optionsOverlay != null)
         {
             optionsOverlay.style.display = DisplayStyle.Flex;
@@ -100,6 +107,11 @@ public class OptionsPanelController : MonoBehaviour
         {
             optionsOverlay.style.display = DisplayStyle.None;
             isOpen = false;
+        }
+
+        if (optionsPanelContainer != null)
+        {
+            optionsPanelContainer.style.display = DisplayStyle.None;
         }
     }
 
