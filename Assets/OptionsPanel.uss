@@ -13,6 +13,7 @@
     width: 520px;
     padding: 36px 44px;
     background-color: rgba(43, 32, 94, 0.96);
+    -unity-font-definition: url("project://database/Assets/FPSFont/FPS%20Gaming%20Font/Square-Black.ttf?fileID=12800000&guid=d7cffddcbc0cc8f4ebe6e28eb9804082&type=3#Square-Black");
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
     border-bottom-right-radius: 16px;
@@ -49,7 +50,7 @@
 .volume-label,
 .volume-value {
     color: white;
-    font-size: 18px;
+    font-size: 34px;
 }
 
 .volume-slider {

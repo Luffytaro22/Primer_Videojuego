@@ -1,7 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/OptionsPanel.uss?fileID=7433441132597879392&amp;guid=ae83e4cfb6574e7cbfb53a39ec1cb455&amp;type=3#OptionsPanel"/>
     <ui:VisualElement name="options-overlay" class="options-overlay" style="bottom: 2px; width: 531px; right: 1px; background-color: rgba(55, 55, 55, 0);">
-        <ui:VisualElement name="options-panel" class="options-panel" style="position: absolute; background-color: rgba(0, 12, 128, 0.96); padding-top: 36px; padding-right: 44px; padding-bottom: 36px; padding-left: 44px;">
+        <ui:VisualElement name="options-panel" class="options-panel" style="position: absolute; background-color: rgba(0, 12, 128, 0.96); padding-top: 36px; padding-right: 44px; padding-bottom: 36px; padding-left: 44px; width: 651px; top: 33px; left: 5px;">
             <ui:Label text="Options" class="options-title" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;"/>
             <ui:VisualElement class="volume-setting">
                 <ui:VisualElement class="volume-setting__header">

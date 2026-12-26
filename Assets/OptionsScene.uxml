@@ -2,7 +2,7 @@
     <ui:Template name="OptionsPanel" src="project://database/Assets/OptionsPanel.uxml?fileID=9197481963319205126&amp;guid=d28f6bd3fcc604a46a28d626c91094d7&amp;type=3#OptionsPanel"/>
     <Style src="project://database/Assets/OptionsScene.uss?fileID=7433441132597879392&amp;guid=dc192ecf40e8c0d4793983b64223baa0&amp;type=3#OptionsScene"/>
     <ui:VisualElement name="OptionsBackground" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/5044161_31755.jpg?fileID=-4747122396170784256&amp;guid=90962ef20ee4d3e45b6b11f709ad35c8&amp;type=3#5044161_31755_0&quot;);">
-        <ui:Instance template="OptionsPanel" style="position: absolute; height: 421px; top: 292px; width: 525px; left: 692px;"/>
+        <ui:Instance template="OptionsPanel" style="position: absolute; height: 421px; top: 291px; width: 525px; left: 620px;"/>
     </ui:VisualElement>
     <ui:VisualElement name="options-close" class="button" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/MainMenu%20Button.png?fileID=5429075337884757493&amp;guid=3d066b5c0a3b2624e93ffd0e6789f107&amp;type=3#MainMenu Button_0&quot;); position: absolute; height: 145px; width: 333px; top: 718px; left: 789px; -unity-background-scale-mode: scale-and-crop; transition-property: scale; transition-duration: 0.2s; transition-timing-function: ease-in-out;"/>
 </ui:UXML>
