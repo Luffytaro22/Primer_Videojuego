@@ -409,6 +409,7 @@ GameObject:
   - component: {fileID: 1392604535}
   - component: {fileID: 1392604534}
   - component: {fileID: 1392604536}
+  - component: {fileID: 1392604537}
   m_Layer: 5
   m_Name: UIDocument
   m_TagString: Untagged
@@ -466,6 +467,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 792a72c4aa513a745ba46e36a20ae67e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OptionsScene
+--- !u!114 &1392604537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1392604533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1c86977e28f402588b2e46449320a16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OptionsPanelController
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

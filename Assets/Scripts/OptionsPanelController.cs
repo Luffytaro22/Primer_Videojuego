@@ -9,7 +9,6 @@ public class OptionsPanelController : MonoBehaviour
     private Label musicVolumeValue;
     private Label sfxVolumeValue;
     private VisualElement optionsOverlay;
-    private Button closeButton;
 
     private void OnEnable()
     {
@@ -19,7 +18,6 @@ public class OptionsPanelController : MonoBehaviour
         sfxSlider = root.Q<Slider>("sfx-volume");
         musicVolumeValue = root.Q<Label>("music-volume-value");
         sfxVolumeValue = root.Q<Label>("sfx-volume-value");
-        closeButton = root.Q<Button>("options-close");
 
         if (optionsOverlay == null)
         {
@@ -27,7 +25,7 @@ public class OptionsPanelController : MonoBehaviour
         }
         else
         {
-            optionsOverlay.style.display = DisplayStyle.None;
+            optionsOverlay.style.display = DisplayStyle.Flex;
         }
 
         if (musicSlider == null)
@@ -52,14 +50,6 @@ public class OptionsPanelController : MonoBehaviour
             sfxSlider.RegisterValueChangedCallback(OnSfxVolumeChanged);
         }
 
-        if (closeButton == null)
-        {
-            Debug.LogError("OptionsPanel requiere un botón llamado 'options-close'.", this);
-        }
-        else
-        {
-            closeButton.clicked += Close;
-        }
     }
 
     private void OnDisable()
@@ -72,11 +62,6 @@ public class OptionsPanelController : MonoBehaviour
         if (sfxSlider != null)
         {
             sfxSlider.UnregisterValueChangedCallback(OnSfxVolumeChanged);
-        }
-
-        if (closeButton != null)
-        {
-            closeButton.clicked -= Close;
         }
 
         PlayerPrefs.Save();
