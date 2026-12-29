@@ -7,8 +7,8 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(UIDocument))]
 public class PlayerDialogueController : MonoBehaviour
 {
-    [SerializeField] private string initialSpeaker = "Sistema";
-    [SerializeField] private string initialMessage = "Reúne todos los robots para abrir la salida.";
+    private string initialSpeaker = "Rio";
+    private string initialMessage = "Ah! The Moon, as inhospitable as ever.";
     [SerializeField, Min(0f)] private float secondsPerCharacter = 0.04f;
 
     private VisualElement dialogueContainer;
@@ -35,7 +35,9 @@ public class PlayerDialogueController : MonoBehaviour
         }
 
         ShowDialogue(initialSpeaker, initialMessage);
-        QueueDialogue(initialSpeaker, "Hola, este es un nuevo diálogo.");
+        QueueDialogue(initialSpeaker, "It seems some robots have been damaged, so I have to fix them.");
+        QueueDialogue(initialSpeaker, "To move, press the keys 'a' and 'd'. To jump, press 'space'.");
+        QueueDialogue(initialSpeaker, "I must be careful not to fall or consume all my oxygen");
     }
 
     private void OnDisable()
