@@ -18,7 +18,22 @@ public class ScytheItem : MonoBehaviour
         }
 
         collected = true;
+        ShowFirstEncounterDialogue();
         player.EnableScytheLayers();
         Destroy(gameObject);
   }
+
+    private void ShowFirstEncounterDialogue()
+    {
+        PlayerDialogueController dialogueController = FindAnyObjectByType<PlayerDialogueController>();
+        if (dialogueController == null)
+        {
+            Debug.LogError("ScytheItem no encuentra un PlayerDialogueController para el diálogo del primer encuentro.", this);
+            return;
+        }
+
+        dialogueController.QueueDialogue("Rio", "A scythe? What's this doing here?");
+        dialogueController.QueueDialogue("Rio", "Nevermind, this will help me erradicate those monsters");
+        dialogueController.QueueDialogue("Rio", "Press 'E' to attack");
+    }
 }
