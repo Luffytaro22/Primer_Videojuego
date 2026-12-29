@@ -53,6 +53,7 @@ public class Player : MonoBehaviour
     private bool hasStartedAttackAnimation;
     private readonly HashSet<Collider2D> groundColliders = new HashSet<Collider2D>();
     private PlayerHealth playerHealth;
+    private GameManager gameManager;
     private AudioController audioController;
     private readonly List<AudioSource> registeredScytheSources = new List<AudioSource>();
     
@@ -199,6 +200,8 @@ public class Player : MonoBehaviour
         {
             Debug.LogError("Player requiere un componente PlayerHealth.", this);
         }
+
+        gameManager = FindAnyObjectByType<GameManager>();
     }
 
     void Update()
@@ -382,6 +385,23 @@ public class Player : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (collision.gameObject.CompareTag("Checkpoint"))
+        {
+            if (gameManager == null)
+            {
+                gameManager = FindAnyObjectByType<GameManager>();
+            }
+
+            if (gameManager != null)
+            {
+                gameManager.SetCheckpoint(transform);
+            }
+            else
+            {
+                Debug.LogError("Player no encuentra un GameManager para guardar el checkpoint.", this);
+            }
+        }
+
         ActualizarContactoConSuelo(collision);
     }
 

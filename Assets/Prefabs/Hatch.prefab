@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1856080494953385532}
   m_Layer: 0
   m_Name: Hatch
-  m_TagString: Untagged
+  m_TagString: Checkpoint
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

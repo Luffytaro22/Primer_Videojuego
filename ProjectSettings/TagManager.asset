@@ -11,6 +11,7 @@ TagManager:
   - Enemy 1 projectile
   - Scythe
   - Spike
+  - Checkpoint
   layers:
   - Default
   - TransparentFX

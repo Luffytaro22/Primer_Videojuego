@@ -226,6 +226,18 @@ public class GameManager : MonoBehaviour
         isTransitioning = false;
     }
 
+    public void SetCheckpoint(Transform checkpointPlayer)
+    {
+        if (checkpointPlayer == null)
+        {
+            Debug.LogError("GameManager no puede guardar el checkpoint porque falta el Transform del jugador.", this);
+            return;
+        }
+
+        playerSpawnPosition = checkpointPlayer.position;
+        playerSpawnRotation = checkpointPlayer.rotation;
+    }
+
     private void OnAllRobotsCollected()
     {
         if (isTransitioning)
