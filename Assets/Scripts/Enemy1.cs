@@ -18,6 +18,8 @@ public class Enemy1 : MonoBehaviour
 
     [Header("Vida")]
     public float maxHealth;
+    [SerializeField] private bool firstEncounterDialogueEnabled;
+    private float firstEncounterDialogueDistance = 8f;
     private float currentHealth;
     public event Action<Enemy1> Defeated;
     public bool IsDefeated { get; private set; }
@@ -32,6 +34,8 @@ public class Enemy1 : MonoBehaviour
     private float nextAttackTime;
     private Coroutine pendingAttackCoroutine;
     private RigidbodyConstraints2D initialConstraints;
+    private PlayerDialogueController playerDialogueController;
+    private bool firstEncounterDialogueShown;
     private bool isTakingDamage;
     private bool hitAnimationStarted;
     private AudioController audioController;
@@ -58,6 +62,16 @@ public class Enemy1 : MonoBehaviour
         startX = transform.position.x;
         currentHealth = maxHealth;
         nextAttackTime = Time.time + Mathf.Max(2f, attackCooldown);
+
+        if (firstEncounterDialogueEnabled)
+        {
+            playerDialogueController = FindAnyObjectByType<PlayerDialogueController>();
+            if (playerDialogueController == null)
+            {
+                Debug.LogError("Enemy1 no encuentra un PlayerDialogueController para el diálogo del primer encuentro.", this);
+                firstEncounterDialogueEnabled = false;
+            }
+        }
 
         if (rb == null)
         {
@@ -98,6 +112,14 @@ public class Enemy1 : MonoBehaviour
         if (GameManager.IsPaused)
         {
             return;
+        }
+
+        if (firstEncounterDialogueEnabled && !firstEncounterDialogueShown && player != null &&
+            Vector2.Distance(transform.position, player.position) <= firstEncounterDialogueDistance)
+        {
+            firstEncounterDialogueShown = true;
+            playerDialogueController.QueueDialogue("Rio", "WHAT THE HELL IS THAT!?");
+            playerDialogueController.QueueDialogue("Rio", "It throws some kind of proyectile, I better avoid them");
         }
 
         if (animator != null && player != null)
