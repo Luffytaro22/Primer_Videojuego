@@ -4,8 +4,8 @@ public class ScytheItem : MonoBehaviour
 {
     private bool collected;
 
-  private void OnTriggerEnter2D(Collider2D collision)
-  {
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
         if (collected)
         {
             return;
@@ -21,7 +21,7 @@ public class ScytheItem : MonoBehaviour
         ShowFirstEncounterDialogue();
         player.EnableScytheLayers();
         Destroy(gameObject);
-  }
+    }
 
     private void ShowFirstEncounterDialogue()
     {
@@ -33,7 +33,7 @@ public class ScytheItem : MonoBehaviour
         }
 
         dialogueController.QueueDialogue("Rio", "A scythe? What's this doing here?");
-        dialogueController.QueueDialogue("Rio", "Nevermind, this will help me erradicate those monsters");
-        dialogueController.QueueDialogue("Rio", "Press 'E' to attack");
+        dialogueController.QueueDialogue("Rio", "Never mind, this will help me eradicate those monsters.");
+        dialogueController.QueueDialogue("Rio", "Press 'E' to attack.");
     }
 }

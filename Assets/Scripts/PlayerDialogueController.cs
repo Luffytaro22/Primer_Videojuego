@@ -37,7 +37,8 @@ public class PlayerDialogueController : MonoBehaviour
         ShowDialogue(initialSpeaker, initialMessage);
         QueueDialogue(initialSpeaker, "It seems some robots have been damaged, so I have to fix them.");
         QueueDialogue(initialSpeaker, "To move, press the keys 'A' and 'D'. To jump, press 'space'.");
-        QueueDialogue(initialSpeaker, "I must be careful not to fall or consume all my oxygen");
+        QueueDialogue(initialSpeaker, "These hatches are dispersed throughout the map; they can help me to come back.");
+        QueueDialogue(initialSpeaker, "I must be careful not to fall or consume all my oxygen.");
     }
 
     private void OnDisable()

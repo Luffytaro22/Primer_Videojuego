@@ -119,7 +119,7 @@ public class Enemy1 : MonoBehaviour
         {
             firstEncounterDialogueShown = true;
             playerDialogueController.QueueDialogue("Rio", "WHAT THE HELL IS THAT!?");
-            playerDialogueController.QueueDialogue("Rio", "It throws some kind of proyectile, I better avoid them");
+            playerDialogueController.QueueDialogue("Rio", "It throws some kind of projectile, I'd better avoid it.");
         }
 
         if (animator != null && player != null)
