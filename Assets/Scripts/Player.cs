@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    private const float GroundGracePeriod = 0.12f;
+    private const float JumpBufferPeriod = 0.12f;
+
     private static readonly string[] ScytheLayerObjectNames =
     {
         "Layer_Attack_1",
@@ -48,6 +51,8 @@ public class Player : MonoBehaviour
     private Vector2 moveInput;
     private bool isGrounded;
     private bool hasJumped;
+    private float lastGroundedTime = float.NegativeInfinity;
+    private float lastJumpPressedTime = float.NegativeInfinity;
     private bool hasBeenHit;
     private bool isAttacking;
     private bool hasStartedAttackAnimation;
@@ -110,6 +115,8 @@ public class Player : MonoBehaviour
         hasStartedAttackAnimation = false;
         groundColliders.Clear();
         isGrounded = false;
+        lastGroundedTime = float.NegativeInfinity;
+        lastJumpPressedTime = float.NegativeInfinity;
 
         if (animator != null)
         {
@@ -157,6 +164,8 @@ public class Player : MonoBehaviour
         attackAction?.Disable();
         groundColliders.Clear();
         isGrounded = false;
+        lastGroundedTime = float.NegativeInfinity;
+        lastJumpPressedTime = float.NegativeInfinity;
         isAttacking = false;
         hasStartedAttackAnimation = false;
     }
@@ -223,7 +232,15 @@ public class Player : MonoBehaviour
             facingRight = moveInput.x > 0f;
         }
 
-        if (jumpAction.WasPressedThisFrame() && isGrounded && !hasJumped && !isAttacking)
+        if (jumpAction.WasPressedThisFrame())
+        {
+            lastJumpPressedTime = Time.time;
+        }
+
+        if (!hasJumped &&
+            !isAttacking &&
+            Time.time - lastGroundedTime <= GroundGracePeriod &&
+            Time.time - lastJumpPressedTime <= JumpBufferPeriod)
         {
             EjecutarSalto();
         }
@@ -368,6 +385,9 @@ public class Player : MonoBehaviour
         {
             audioController.PlayJump();
         }
+
+        lastGroundedTime = float.NegativeInfinity;
+        lastJumpPressedTime = float.NegativeInfinity;
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         hasJumped = true;
         isGrounded = false;
@@ -377,6 +397,13 @@ public class Player : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (!hasJumped &&
+            Time.time - lastGroundedTime <= GroundGracePeriod &&
+            rb.linearVelocity.y > 0f)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+        }
+
         rb.linearVelocity = new Vector2(
             isAttacking ? 0f : moveInput.x * speed,
             rb.linearVelocity.y
@@ -457,6 +484,7 @@ public class Player : MonoBehaviour
         if (tocaSuelo)
         {
             groundColliders.Add(collision.collider);
+            lastGroundedTime = Time.time;
             if (rb.linearVelocity.y <= 0.1f)
             {
                 hasJumped = false;
