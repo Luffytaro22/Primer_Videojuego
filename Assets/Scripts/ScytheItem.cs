@@ -35,5 +35,6 @@ public class ScytheItem : MonoBehaviour
         dialogueController.QueueDialogue("Rio", "A scythe? What's this doing here?");
         dialogueController.QueueDialogue("Rio", "Never mind, this will help me eradicate those monsters.");
         dialogueController.QueueDialogue("Rio", "Press 'E' to attack.");
+        dialogueController.QueueDialogue("Rio", "I need to eliminate all the monsters to pass.");
     }
 }
