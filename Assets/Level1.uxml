@@ -4,9 +4,9 @@
     <ui:Template name="PlayerHealth" src="project://database/Assets/PlayerHealth.uxml?fileID=9197481963319205126&amp;guid=ca19a91bb1e9f7846bc1d57d00f208a7&amp;type=3#PlayerHealth"/>
     <ui:Template name="RobotsCounter" src="project://database/Assets/RobotsCounter.uxml?fileID=9197481963319205126&amp;guid=fb99bbd1c28b9884fb8c592dbba2d841&amp;type=3#RobotsCounter"/>
     <ui:Instance template="PlayerHealth" name="HealthContainer" style="top: 0%; left: 1%; bottom: auto; right: auto; width: auto; height: auto;"/>
-    <ui:Instance template="RobotsCounter" name="RobotsContainer" style="left: 83%; overflow: visible; visibility: visible; display: flex; opacity: 1; height: 10%; right: -941px; width: 15%; top: 2%;"/>
-    <ui:Instance template="PlayerDialogue" name="PlayerDialogueContainer" style="top: 762px; left: 1032px; position: absolute; height: 320px; width: 880px;"/>
+    <ui:Instance template="PlayerDialogue" name="PlayerDialogueContainer" style="top: 762px; left: 916px; position: absolute; height: 320px; width: 880px;"/>
     <ui:VisualElement name="PausedContainer" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/paused.png?fileID=21300000&amp;guid=3d80c1d9a68751e429791626f2a7a453&amp;type=3#paused&quot;); background-size: 100% 100%; width: 716px; height: 390px; position: absolute; top: 326px; left: 589px; visibility: hidden; opacity: 0;"/>
     <ui:Instance template="OptionsPanel" name="OptionsPanelContainer" style="position: absolute; height: 421px; top: 294px; width: 525px; left: 618px; display: none;"/>
     <ui:VisualElement name="SettingsContainer" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Images/Settings.png?fileID=21300000&amp;guid=2b75c91a667f8a143b2802335d07c2da&amp;type=3#Settings&quot;); width: 115px; height: auto; top: 19px; bottom: 950px; position: absolute; left: 1461px; visibility: visible;"/>
+    <ui:Instance template="RobotsCounter" name="RobotsContainer" style="left: 83%; overflow: visible; visibility: visible; display: flex; opacity: 1; height: 112px; right: 38px; width: 15%; top: 2%;"/>
 </ui:UXML>
