@@ -8,6 +8,7 @@ public class MainMenu : MonoBehaviour
 {
     private Button startGameButton;
     private Button optionsButton;
+    private Button creditsButton;
     private VisualElement logoKanji;
     private VisualElement logoOrbita;
     private VisualElement logoMoon;
@@ -36,6 +37,7 @@ public class MainMenu : MonoBehaviour
         VisualElement root = uiDocument.rootVisualElement;
         startGameButton = root.Q<Button>("start-game_button");
         optionsButton = root.Q<Button>("options_button");
+        creditsButton = root.Q<Button>("credits_button");
         root.schedule.Execute(BeginLogoAnimations).ExecuteLater(100);
 
         if (startGameButton == null)
@@ -54,6 +56,15 @@ public class MainMenu : MonoBehaviour
         else
         {
             optionsButton.clicked += OptionsScene;
+        }
+
+        if (creditsButton == null)
+        {
+            Debug.LogError("Could not find the credits_button in the main menu UI.", this);
+        }
+        else
+        {
+            creditsButton.clicked += CreditsScene;
         }
     }
 
@@ -163,6 +174,11 @@ public class MainMenu : MonoBehaviour
         {
             optionsButton.clicked -= OptionsScene;
         }
+
+        if (creditsButton != null)
+        {
+            creditsButton.clicked -= CreditsScene;
+        }
     }
 
     private void StartGame()
@@ -174,5 +190,10 @@ public class MainMenu : MonoBehaviour
     private void OptionsScene()
     {
         SceneManager.LoadScene("Options");
+    }
+
+    private void CreditsScene()
+    {
+        SceneManager.LoadScene("Credits");
     }
 }
