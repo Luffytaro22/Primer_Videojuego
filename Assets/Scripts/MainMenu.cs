@@ -9,6 +9,7 @@ public class MainMenu : MonoBehaviour
     private Button startGameButton;
     private Button optionsButton;
     private Button creditsButton;
+    private Button exitButton;
     private VisualElement logoKanji;
     private VisualElement logoOrbita;
     private VisualElement logoMoon;
@@ -38,6 +39,7 @@ public class MainMenu : MonoBehaviour
         startGameButton = root.Q<Button>("start-game_button");
         optionsButton = root.Q<Button>("options_button");
         creditsButton = root.Q<Button>("credits_button");
+        exitButton = root.Q<Button>("exit_button");
         root.schedule.Execute(BeginLogoAnimations).ExecuteLater(100);
 
         if (startGameButton == null)
@@ -65,6 +67,15 @@ public class MainMenu : MonoBehaviour
         else
         {
             creditsButton.clicked += CreditsScene;
+        }
+
+        if (exitButton == null)
+        {
+            Debug.LogError("Could not find the exit_button in the main menu UI.", this);
+        }
+        else
+        {
+            exitButton.clicked += ExitGame;
         }
     }
 
@@ -179,6 +190,11 @@ public class MainMenu : MonoBehaviour
         {
             creditsButton.clicked -= CreditsScene;
         }
+
+        if (exitButton != null)
+        {
+            exitButton.clicked -= ExitGame;
+        }
     }
 
     private void StartGame()
@@ -195,5 +211,14 @@ public class MainMenu : MonoBehaviour
     private void CreditsScene()
     {
         SceneManager.LoadScene("Credits");
+    }
+
+    private void ExitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 }
