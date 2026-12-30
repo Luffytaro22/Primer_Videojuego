@@ -1920,7 +1920,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 489.44, y: 241.65997, z: -1.21}
+  m_LocalPosition: {x: 482.56, y: 237.62994, z: -1.21}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2535,6 +2535,7 @@ GameObject:
   - component: {fileID: 592060921}
   - component: {fileID: 592060920}
   - component: {fileID: 777333333}
+  - component: {fileID: 1800000000}
   m_Layer: 0
   m_Name: AmbientSound
   m_TagString: Untagged
@@ -2554,7 +2555,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 2095e52119f5d004ab85ce337193ae9a, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -3187,7 +3188,7 @@ Transform:
   m_GameObject: {fileID: 718519350}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 489.44, y: 241.66, z: -1.21}
+  m_LocalPosition: {x: 482.56, y: 237.63, z: -1.21}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9340,6 +9341,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioSourceVolumeChannel
   channel: 0
+--- !u!114 &1800000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592060919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c218cf5a8f34f2a9bd57c4ce6bcb1b1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PersistentMusic
 --- !u!1001 &813979041
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11709,7 +11722,7 @@ Transform:
   m_GameObject: {fileID: 1476297976}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 71.03058, y: 2.209076, z: 0}
+  m_LocalPosition: {x: 35.77, y: -0.77, z: 0}
   m_LocalScale: {x: 0.54888564, y: 0.54888564, z: 0.54888564}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12715,11 +12728,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4213825187057848479, guid: 23411fd37312ada4e9d2e38726bb5e32, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 489.44
+      value: 482.56
       objectReference: {fileID: 0}
     - target: {fileID: 4213825187057848479, guid: 23411fd37312ada4e9d2e38726bb5e32, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 241.66
+      value: 237.63
       objectReference: {fileID: 0}
     - target: {fileID: 4213825187057848479, guid: 23411fd37312ada4e9d2e38726bb5e32, type: 3}
       propertyPath: m_LocalPosition.z
